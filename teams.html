@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Team Analytics | Run This League</title>
+
+<style>
+:root {
+    --red: #BA0C2F;
+    --black: #000000;
+    --silver: #A7A8AA;
+    --bg: #F4F5F7;
+    --card: #FFFFFF;
+    --text: #171717;
+    --muted: #666666;
+    --border: #DDDDDD;
+}
+
+body.dark {
+    --bg: #111111;
+    --card: #1E1E1E;
+    --text: #F5F5F5;
+    --muted: #BBBBBB;
+    --border: #383838;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: #000;
+    color: white;
+    padding: 22px 30px;
+    border-bottom: 5px solid var(--red);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--silver);
+    margin-top: 5px;
+}
+
+.theme-toggle {
+    background: #292929;
+    color: white;
+    border: 1px solid #555;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    gap: 30px;
+    padding: 15px 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a.active {
+    color: var(--red);
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px 30px;
+}
+
+.page-title {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.page-description {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.selector-section {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+select {
+    width: 100%;
+    max-width: 450px;
+    padding: 14px;
+    font-size: 16px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--red);
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 900;
+    margin-top: 12px;
+}
+
+.section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.comparison-row {
+    margin-bottom: 25px;
+}
+
+.comparison-label {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.bar-background {
+    height: 18px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    background: var(--red);
+}
+
+.bar.silver {
+    background: var(--silver);
+}
+
+.comparison-values {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 20px 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-content {
+        gap: 15px;
+        overflow-x: auto;
+    }
+}
+
+.logo-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-icon {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+</style>
+
+<link rel="stylesheet" href="css/shared.css">
+
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div>
+            <div class="logo-with-icon">
+    		<img src="logo.png" alt="Run This League Championship Belt" class="header-icon">
+    		<div class="logo">RUN THIS <span>LEAGUE</span></div>
+	</div>
+            <div class="subtitle">FANTASY FOOTBALL ANALYTICS</div>
+        </div>
+
+        <button class="theme-toggle" onclick="toggleTheme()">
+            ☀ / ☾ Theme
+        </button>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-content">
+        <a href="index.html">Dashboard</a>
+        <a href="index.html#leaderboard">Leaderboards</a>
+        <a href="teams.html" class="active">Teams</a>
+        <a href="weekly.html">Weekly Analysis</a>
+        <a href="weekly-hindsight.html">Weekly Hindsight</a>
+    </div>
+</nav>
+
+<main>
+
+<h1 class="page-title">Team Performance Dashboard</h1>
+
+<p class="page-description">
+    2026 Regular Season | Weeks 1–14
+</p>
+
+<div class="selector-section">
+    <label for="teamSelect"><strong>Select Team</strong></label>
+    <br><br>
+    <select id="teamSelect"></select>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">Efficiency Rank</div>
+        <div class="stat-value" id="rank">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Actual Points</div>
+        <div class="stat-value" id="actual">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Optimal Points</div>
+        <div class="stat-value" id="optimal">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Lineup Efficiency</div>
+        <div class="stat-value" id="efficiency">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Points Left Behind</div>
+        <div class="stat-value" id="pointsLeft">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Actual Wins</div>
+        <div class="stat-value" id="wins">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Reversible Losses</div>
+        <div class="stat-value" id="reversible">--</div>
+    </div>
+
+</div>
+
+<section class="section">
+
+    <div class="section-title">League Comparison</div>
+
+    <div class="comparison-row">
+        <div class="comparison-label">Lineup Efficiency</div>
+
+        <div class="bar-background">
+            <div class="bar" id="teamEfficiencyBar"></div>
+        </div>
+
+        <div class="bar-background" style="margin-top:8px;">
+            <div class="bar silver" id="leagueEfficiencyBar"></div>
+        </div>
+
+        <div class="comparison-values">
+            <span id="teamEfficiencyText"></span>
+            <span id="leagueEfficiencyText"></span>
+        </div>
+    </div>
+
+    <div class="comparison-row">
+        <div class="comparison-label">Points Left Behind</div>
+
+        <div class="bar-background">
+            <div class="bar" id="teamPointsBar"></div>
+        </div>
+
+        <div class="bar-background" style="margin-top:8px;">
+            <div class="bar silver" id="leaguePointsBar"></div>
+        </div>
+
+        <div class="comparison-values">
+            <span id="teamPointsText"></span>
+            <span id="leaguePointsText"></span>
+        </div>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    Run This League Fantasy Analytics | 2026 Season
+</footer>
+
+<script>
+
+let teams = [];
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "rtl-theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+}
+
+if (localStorage.getItem("rtl-theme") === "dark") {
+    document.body.classList.add("dark");
+}
+
+async function loadTeams() {
+
+    try {
+
+        const response = await fetch(
+            "data/league_leaderboard_2026.json"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load team data");
+        }
+
+        const data = await response.json();
+
+        teams = data.leaderboard;
+
+        const selector = document.getElementById("teamSelect");
+
+        teams.forEach(team => {
+            const option = document.createElement("option");
+            option.value = team.team_name;
+            option.textContent = team.team_name;
+            selector.appendChild(option);
+        });
+
+        selector.addEventListener("change", () => {
+            displayTeam(selector.value);
+        });
+
+        displayTeam(teams[0].team_name);
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+function displayTeam(teamName) {
+
+    const team = teams.find(t => t.team_name === teamName);
+
+    if (!team) return;
+
+    const avgEfficiency =
+        teams.reduce((sum, t) =>
+            sum + t.lineup_efficiency, 0
+        ) / teams.length;
+
+    const avgPointsLeft =
+        teams.reduce((sum, t) =>
+            sum + t.points_left_behind, 0
+        ) / teams.length;
+
+    document.getElementById("rank").textContent =
+        team.rank + " / 12";
+
+    document.getElementById("actual").textContent =
+        team.actual_points.toFixed(2);
+
+    document.getElementById("optimal").textContent =
+        team.optimal_points.toFixed(2);
+
+    document.getElementById("efficiency").textContent =
+        team.lineup_efficiency.toFixed(2) + "%";
+
+    document.getElementById("pointsLeft").textContent =
+        team.points_left_behind.toFixed(2);
+
+    document.getElementById("wins").textContent =
+        team.actual_wins;
+
+    document.getElementById("reversible").textContent =
+        team.reversible_losses;
+
+    document.getElementById("teamEfficiencyBar").style.width =
+        team.lineup_efficiency + "%";
+
+    document.getElementById("leagueEfficiencyBar").style.width =
+        avgEfficiency + "%";
+
+    document.getElementById("teamEfficiencyText").textContent =
+        "Team: " + team.lineup_efficiency.toFixed(2) + "%";
+
+    document.getElementById("leagueEfficiencyText").textContent =
+        "League Avg: " + avgEfficiency.toFixed(2) + "%";
+
+    const maxPoints = Math.max(
+        team.points_left_behind,
+        avgPointsLeft
+    );
+
+    document.getElementById("teamPointsBar").style.width =
+        (team.points_left_behind / maxPoints * 100) + "%";
+
+    document.getElementById("leaguePointsBar").style.width =
+        (avgPointsLeft / maxPoints * 100) + "%";
+
+    document.getElementById("teamPointsText").textContent =
+        "Team: " + team.points_left_behind.toFixed(2);
+
+    document.getElementById("leaguePointsText").textContent =
+        "League Avg: " + avgPointsLeft.toFixed(2);
+}
+
+loadTeams();
+
+</script>
+
+</body>
+</html>

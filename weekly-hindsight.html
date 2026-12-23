@@ -1,0 +1,1302 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Weekly Hindsight | Run This League</title>
+
+<style>
+
+/* ==========================================
+   RUN THIS LEAGUE
+   WEEKLY HINDSIGHT
+   ========================================== */
+
+:root {
+    --red: #BA0C2F;
+    --black: #000000;
+    --silver: #A7A8AA;
+
+    --bg: #F3F4F6;
+    --card: #FFFFFF;
+    --text: #171717;
+    --muted: #606570;
+    --border: #DADDE2;
+    --soft: #F8F9FA;
+
+    --positive: #167347;
+    --negative: #BA0C2F;
+}
+
+body.dark {
+    --bg: #101114;
+    --card: #1B1D22;
+    --text: #F5F5F5;
+    --muted: #B8BBC3;
+    --border: #383B43;
+    --soft: #252830;
+
+    --positive: #70D6A0;
+    --negative: #FF8098;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+button, select {
+    font: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+}
+
+/* HEADER */
+
+header {
+    background: #000000;
+    border-bottom: 5px solid var(--red);
+    color: white;
+}
+
+.header-inner {
+    max-width: 1400px;
+    margin: auto;
+    padding: 22px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+
+/* NAVIGATION */
+
+nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    max-width: 1400px;
+    margin: auto;
+    padding: 15px 30px;
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+}
+
+/* PAGE */
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px 30px;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.page-title {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 900;
+    margin: 8px 0;
+}
+
+.page-description {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+/* CARDS */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.card-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+/* SELECTORS */
+
+.selector-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+}
+
+/* MATCHUP */
+
+.matchup-header {
+    background: var(--card);
+    color: var(--text);
+    padding: 25px;
+    border-left: 6px solid var(--red);
+}
+
+.matchup-title {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.matchup-meta {
+    color: var(--silver);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.verdict {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    background: var(--red);
+    color: white;
+}
+
+/* STATS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--red);
+    border-radius: 9px;
+    padding: 22px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 900;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.stat-detail {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* SCORE COMPARISON */
+
+.score-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.score-box {
+    background: var(--soft);
+    padding: 22px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.score-label {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.score-number {
+    font-size: 36px;
+    font-weight: 900;
+    margin-top: 8px;
+}
+
+.score-caption {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.positive {
+    color: var(--positive);
+}
+
+.negative {
+    color: var(--negative);
+}
+
+/* LINEUP CHANGES */
+
+.changes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.change-heading {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.change-heading.added {
+    color: var(--positive);
+}
+
+.change-heading.removed {
+    color: var(--negative);
+}
+
+/* TABLES */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+th {
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 13px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: var(--soft);
+}
+
+.player-name {
+    font-weight: 700;
+}
+
+.points {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.empty-state {
+    color: var(--muted);
+    font-style: italic;
+    padding: 15px 0;
+}
+
+/* EXPLANATION */
+
+.info-box {
+    background: var(--soft);
+    border-left: 4px solid var(--silver);
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.info-box p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.info-box p:last-child {
+    margin-bottom: 0;
+}
+
+.status-message {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .selector-grid,
+    .score-grid,
+    .changes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 22px 15px;
+    }
+
+
+    .nav-inner {
+        padding: 0 15px;
+        gap: 20px;
+    }
+
+
+    .card-body {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 420px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .theme-toggle {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+
+/* Match the theme button height across pages */
+header .theme-toggle {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: normal;
+    padding: 10px 16px;
+}
+
+/* Match homepage header and navigation height */
+header,
+nav {
+    line-height: normal;
+}
+
+</style>
+
+<link rel="stylesheet" href="css/shared.css">
+
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+
+        <div>
+            <div class="logo-with-icon">
+                <img src="logo.png" alt="Run This League Championship Belt" class="header-icon">
+                <div class="logo">RUN THIS <span>LEAGUE</span></div>
+            </div>
+
+            <div class="subtitle">FANTASY FOOTBALL ANALYTICS</div>
+        </div>
+
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch between light and dark themes">
+            ☀ / ☾ Theme
+        </button>
+
+    </div>
+</header>
+
+<nav aria-label="Main navigation">
+    <div class="nav-inner">
+        <a href="index.html">Dashboard</a>
+        <a href="index.html#leaderboard">Leaderboards</a>
+        <a href="teams.html">Teams</a>
+        <a href="weekly.html">Weekly Analysis</a>
+        <a href="weekly-hindsight.html"
+           class="active"
+           aria-current="page">
+            Weekly Hindsight
+        </a>
+    </div>
+</nav>
+
+<main>
+
+<div class="eyebrow">2026 Season Analysis</div>
+
+<h1 class="page-title">Weekly Hindsight</h1>
+
+<p class="page-description">
+    The games are over. The analysis is just beginning.
+    Explore actual performances, bench production,
+    and hindsight-optimal lineup decisions.
+</p>
+
+<!-- TEAM AND WEEK SELECTORS -->
+
+<section class="card">
+    <div class="card-header">
+        <h2 class="card-title">Select Your Matchup</h2>
+        <div class="card-subtitle">
+            Choose a fantasy team and regular-season week.
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="selector-grid">
+            <div>
+                <label for="teamSelect">Fantasy Team</label>
+                <select id="teamSelect"></select>
+            </div>
+
+            <div>
+                <label for="weekSelect">Week</label>
+                <select id="weekSelect"></select>
+            </div>
+        </div>
+
+        <div
+            class="status-message"
+            id="statusMessage"
+            role="status"
+            aria-live="polite">
+            Loading analytics...
+        </div>
+    </div>
+</section>
+
+<!-- MATCHUP HEADER -->
+
+<section class="card">
+    <div class="matchup-header">
+
+        <div class="matchup-title" id="matchupTitle">
+            Matchup Overview
+        </div>
+
+        <div class="matchup-meta" id="matchupMeta">
+            Select a team and week.
+        </div>
+
+        <div class="verdict" id="verdict">
+            Awaiting Data
+        </div>
+
+    </div>
+</section>
+
+<!-- SUMMARY STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">Actual Points</div>
+        <div class="stat-value" id="actualPoints">--</div>
+        <div class="stat-detail">Points scored by starters</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Optimal Points</div>
+        <div class="stat-value" id="optimalPoints">--</div>
+        <div class="stat-detail">Hindsight-optimal lineup</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Points Left Behind</div>
+        <div class="stat-value" id="pointsLeft">--</div>
+        <div class="stat-detail">Theoretical scoring difference</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Lineup Efficiency</div>
+        <div class="stat-value" id="efficiency">--</div>
+        <div class="stat-detail">Actual divided by optimal</div>
+    </div>
+
+</div>
+
+<!-- MATCHUP SCORE COMPARISON -->
+
+<section class="card">
+
+    <div class="card-header">
+        <h2 class="card-title">The Matchup</h2>
+        <div class="card-subtitle">
+            Actual result versus the hindsight scenario.
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        <div class="score-grid">
+
+            <div class="score-box">
+                <div class="score-label">Actual Matchup</div>
+
+                <div class="score-number" id="actualScore">
+                    --
+                </div>
+
+                <div class="score-caption" id="actualResult">
+                    --
+                </div>
+            </div>
+
+            <div class="score-box">
+                <div class="score-label">
+                    Hindsight-Optimal Matchup
+                </div>
+
+                <div class="score-number" id="optimalScore">
+                    --
+                </div>
+
+                <div class="score-caption" id="optimalResult">
+                    --
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTION SHOWDOWN -->
+
+<section class="card" id="projectionShowdown">
+
+    <div class="card-header">
+        <h2 class="card-title">Projection Showdown</h2>
+        <div class="card-subtitle">
+            How did each team perform against Yahoo's
+            original projected score?
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        <div class="score-grid">
+
+            <div class="score-box">
+                <div class="score-label" id="projectionTeamName">
+                    Selected Team
+                </div>
+
+                <p>Projected: <strong id="teamProjected">--</strong></p>
+                <p>Actual: <strong id="teamProjectionActual">--</strong></p>
+                <p>Difference: <strong id="teamProjectionDiff">--</strong></p>
+                <p>Vs. Projection:
+                    <strong id="teamProjectionPct">--</strong>
+                </p>
+            </div>
+
+            <div class="score-box">
+                <div class="score-label" id="projectionOpponentName">
+                    Opponent
+                </div>
+
+                <p>Projected: <strong id="opponentProjected">--</strong></p>
+                <p>Actual: <strong id="opponentProjectionActual">--</strong></p>
+                <p>Difference:
+                    <strong id="opponentProjectionDiff">--</strong>
+                </p>
+                <p>Vs. Projection:
+                    <strong id="opponentProjectionPct">--</strong>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="info-box" style="margin-top:20px;">
+            <p id="projectionVerdict">
+                Projection comparison will appear here.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LINEUP CHANGES -->
+
+<section class="card">
+
+    <div class="card-header">
+        <h2 class="card-title">What Could Have Changed?</h2>
+        <div class="card-subtitle">
+            Players entering and leaving the optimal lineup.
+            Position rearrangements may also occur.
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        <div class="changes-grid">
+
+            <div>
+                <div class="change-heading added">
+                    PLAYERS ADDED
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Player</th>
+                                <th>Optimal Slot</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+                        <tbody id="addedTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div>
+                <div class="change-heading removed">
+                    PLAYERS REMOVED
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Player</th>
+                                <th>Original Slot</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+                        <tbody id="removedTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ACTUAL STARTERS -->
+
+<section class="card">
+
+    <div class="card-header">
+        <h2 class="card-title">Actual Starting Lineup</h2>
+        <div class="card-subtitle">
+            Players who started in the selected week.
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Starting Slot</th>
+                        <th>Player</th>
+                        <th>Position</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+
+                <tbody id="actualTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- OPTIMAL STARTERS -->
+
+<section class="card">
+
+    <div class="card-header">
+        <h2 class="card-title">Hindsight-Optimal Lineup</h2>
+        <div class="card-subtitle">
+            The highest-scoring legal lineup using
+            completed-game results.
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Optimal Slot</th>
+                        <th>Player</th>
+                        <th>Original Slot</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+
+                <tbody id="optimalTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- BENCH -->
+
+<section class="card">
+
+    <div class="card-header">
+        <h2 class="card-title">Bench Performance Report</h2>
+        <div class="card-subtitle">
+            Bench players ranked by weekly fantasy points.
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Player</th>
+                        <th>Position</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+
+                <tbody id="benchTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- METHODOLOGY -->
+
+<section class="card">
+
+    <div class="card-header">
+        <h2 class="card-title">Understanding Weekly Hindsight</h2>
+    </div>
+
+    <div class="card-body">
+
+        <div class="info-box">
+
+            <p>
+                <strong>Hindsight-optimal scoring:</strong>
+                The maximum theoretical fantasy points from
+                an eligible starting lineup using actual
+                completed-game performances.
+            </p>
+
+            <p>
+                <strong>Points left behind:</strong>
+                Optimal points minus actual starting points.
+            </p>
+
+            <p>
+                <strong>Reversible loss:</strong>
+                A matchup that was lost but could have been
+                won using the hindsight-optimal lineup,
+                holding the opponent's actual score fixed.
+            </p>
+
+            <p>
+                <strong>Important:</strong>
+                These results do not prove a manager made
+                a poor pregame decision. Injuries, projections,
+                and information available before kickoff
+                require separate analysis.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    Run This League Fantasy Analytics |
+    2026 Regular Season |
+    Weekly Hindsight
+</footer>
+
+<script>
+
+/* ==========================================
+   THEME
+   ========================================== */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+}
+
+let savedTheme = null;
+
+try {
+    savedTheme = localStorage.getItem("rtl-theme");
+} catch (error) {
+    console.warn("Theme preference unavailable.");
+}
+
+if (savedTheme === "dark" || savedTheme === "light") {
+    applyTheme(savedTheme);
+} else {
+    applyTheme(
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"
+    );
+}
+
+themeToggle.addEventListener("click", function () {
+    const nextTheme = document.body.classList.contains("dark")
+        ? "light"
+        : "dark";
+
+    applyTheme(nextTheme);
+
+    try {
+        localStorage.setItem("rtl-theme", nextTheme);
+    } catch (error) {
+        console.warn("Theme preference could not be saved.");
+    }
+});
+
+
+/* ==========================================
+   DATA
+   ========================================== */
+
+let autopsies = [];
+let projectionShowdowns = [];
+
+const teamSelect = document.getElementById("teamSelect");
+const weekSelect = document.getElementById("weekSelect");
+const statusMessage = document.getElementById("statusMessage");
+
+function formatPoints(value) {
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+        return "--";
+    }
+
+    return number.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function formatResult(result) {
+    if (result === "W") return "WIN";
+    if (result === "L") return "LOSS";
+    if (result === "T") return "TIE";
+    return "UNKNOWN";
+}
+
+async function loadData() {
+
+    try {
+
+        const response = await fetch(
+            "data/player_autopsy_2026.json"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load analytics data.");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.autopsies) ||
+            data.autopsies.length === 0) {
+            throw new Error("No player autopsy records found.");
+        }
+
+        autopsies = data.autopsies;
+
+	const projectionResponse = await fetch(
+    "data/projection_showdown_2026.json"
+);
+
+if (!projectionResponse.ok) {
+    throw new Error("Unable to load projection data.");
+}
+
+const projectionData = await projectionResponse.json();
+
+projectionShowdowns = projectionData.showdowns;
+
+        const teams = [
+            ...new Set(autopsies.map(a => a.team_name))
+        ].sort();
+
+        teams.forEach(team => {
+            const option = document.createElement("option");
+            option.value = team;
+            option.textContent = team;
+            teamSelect.appendChild(option);
+        });
+
+        const weeks = [
+            ...new Set(autopsies.map(a => a.week))
+        ].sort((a, b) => a - b);
+
+        weeks.forEach(week => {
+            const option = document.createElement("option");
+            option.value = String(week);
+            option.textContent = "Week " + week;
+            weekSelect.appendChild(option);
+        });
+
+        teamSelect.addEventListener("change", displayAutopsy);
+        weekSelect.addEventListener("change", displayAutopsy);
+
+        statusMessage.textContent = "";
+
+        displayAutopsy();
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusMessage.textContent =
+            "Unable to load Weekly Hindsight data. " +
+            "Check the local server and JSON file.";
+    }
+}
+
+
+/* ==========================================
+   DISPLAY MATCHUP
+   ========================================== */
+
+function displayAutopsy() {
+
+    const teamName = teamSelect.value;
+    const week = Number(weekSelect.value);
+
+    const record = autopsies.find(a =>
+        a.team_name === teamName &&
+        a.week === week
+    );
+
+    if (!record) {
+        statusMessage.textContent =
+            "No matchup data found for this selection.";
+        return;
+    }
+
+    statusMessage.textContent = "";
+
+	// Find projection data for the selected team and week
+const projection = projectionShowdowns.find(p =>
+    p.team_name === teamName &&
+    p.week === week
+);
+
+if (projection) {
+
+    document.getElementById("projectionTeamName").textContent =
+        projection.team_name;
+
+    document.getElementById("projectionOpponentName").textContent =
+        projection.opponent_name;
+
+    document.getElementById("teamProjected").textContent =
+        formatPoints(projection.team_projected);
+
+    document.getElementById("teamProjectionActual").textContent =
+        formatPoints(projection.team_actual);
+
+    document.getElementById("teamProjectionDiff").textContent =
+        (projection.team_difference >= 0 ? "+" : "") +
+        formatPoints(projection.team_difference);
+
+    document.getElementById("teamProjectionPct").textContent =
+        (projection.team_pct_difference >= 0 ? "+" : "") +
+        formatPoints(projection.team_pct_difference) + "%";
+
+    document.getElementById("opponentProjected").textContent =
+        formatPoints(projection.opponent_projected);
+
+    document.getElementById("opponentProjectionActual").textContent =
+        formatPoints(projection.opponent_actual);
+
+    document.getElementById("opponentProjectionDiff").textContent =
+        (projection.opponent_difference >= 0 ? "+" : "") +
+        formatPoints(projection.opponent_difference);
+
+    document.getElementById("opponentProjectionPct").textContent =
+        (projection.opponent_pct_difference >= 0 ? "+" : "") +
+        formatPoints(projection.opponent_pct_difference) + "%";
+
+    document.getElementById("projectionVerdict").textContent =
+        "Projected margin: " +
+        formatPoints(projection.projected_margin) +
+        " | Actual margin: " +
+        formatPoints(projection.actual_margin) +
+        " | Margin change: " +
+        formatPoints(projection.margin_change);
+
+}
+
+    document.getElementById("matchupTitle").textContent =
+        record.team_name + " vs. " + record.opponent_name;
+
+    document.getElementById("matchupMeta").textContent =
+        "2026 Regular Season | Week " + record.week;
+
+    document.getElementById("verdict").textContent =
+        record.classification;
+
+    document.getElementById("actualPoints").textContent =
+        formatPoints(record.actual_points);
+
+    document.getElementById("optimalPoints").textContent =
+        formatPoints(record.optimal_points);
+
+    document.getElementById("pointsLeft").textContent =
+        formatPoints(record.points_left_behind);
+
+    document.getElementById("efficiency").textContent =
+        formatPoints(record.lineup_efficiency) + "%";
+
+    document.getElementById("actualScore").textContent =
+        formatPoints(record.actual_points) +
+        " - " +
+        formatPoints(record.opponent_points);
+
+    document.getElementById("optimalScore").textContent =
+        formatPoints(record.optimal_points) +
+        " - " +
+        formatPoints(record.opponent_points);
+
+    document.getElementById("actualResult").textContent =
+        "Actual Result: " +
+        formatResult(record.actual_result);
+
+    document.getElementById("optimalResult").textContent =
+        "Hindsight Result: " +
+        formatResult(record.optimal_result);
+
+    renderTable(
+        "addedTable",
+        record.players_added,
+        ["player_name", "roster_slot", "fantasy_points"]
+    );
+
+    renderTable(
+        "removedTable",
+        record.players_removed,
+        ["player_name", "selected_position", "fantasy_points"]
+    );
+
+const slotOrder = [
+    "QB",
+    "RB",
+    "WR",
+    "TE",
+    "W/T",
+    "W/R/T",
+    "K",
+    "DB",
+    "DL",
+    "LB"
+];
+
+const sortedActualStarters = [...record.actual_starters].sort((a, b) => {
+    const positionA = slotOrder.indexOf(a.selected_position);
+    const positionB = slotOrder.indexOf(b.selected_position);
+
+    return positionA - positionB;
+});
+
+renderTable(
+    "actualTable",
+    sortedActualStarters,
+    ["selected_position", "player_name", "position", "fantasy_points"]
+);
+
+    renderTable(
+        "optimalTable",
+        record.optimal_starters,
+        ["roster_slot", "player_name", "original_position", "fantasy_points"]
+    );
+
+    const bench = [...record.bench_players].sort(
+        (a, b) => b.fantasy_points - a.fantasy_points
+    );
+
+    renderTable(
+        "benchTable",
+        bench,
+        ["player_name", "position", "fantasy_points"]
+    );
+}
+
+
+/* ==========================================
+   TABLE RENDERING
+   ========================================== */
+
+function renderTable(tableId, records, fields) {
+
+    const tbody = document.getElementById(tableId);
+
+    tbody.replaceChildren();
+
+    if (!Array.isArray(records) || records.length === 0) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = fields.length;
+        cell.className = "empty-state";
+        cell.textContent = "No lineup changes for this selection.";
+
+        row.appendChild(cell);
+        tbody.appendChild(row);
+
+        return;
+    }
+
+    records.forEach(record => {
+
+        const row = document.createElement("tr");
+
+        fields.forEach(field => {
+
+            const cell = document.createElement("td");
+            const value = record[field];
+
+            if (field === "fantasy_points") {
+                cell.textContent = formatPoints(value);
+                cell.className = "points";
+            } else {
+                cell.textContent = value == null
+                    ? "--"
+                    : String(value);
+            }
+
+            if (field === "player_name") {
+                cell.classList.add("player-name");
+            }
+
+            row.appendChild(cell);
+        });
+
+        tbody.appendChild(row);
+    });
+}
+
+
+/* ==========================================
+   INITIALIZE
+   ========================================== */
+
+loadData();
+
+</script>
+
+</body>
+</html>

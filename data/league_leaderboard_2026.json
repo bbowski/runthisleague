@@ -1,0 +1,152 @@
+{
+  "league": "Run This League",
+  "season": 2026,
+  "weeks": 14,
+  "generated_at": "2026-12-20T15:48:43.693133+00:00",
+  "leaderboard": [
+    {
+      "season": 2026,
+      "team_name": "The Natty Niners",
+      "weeks_played": 14,
+      "actual_points": 2773.0,
+      "optimal_points": 2961.75,
+      "points_left_behind": 188.75,
+      "lineup_efficiency": 93.63,
+      "actual_wins": 6,
+      "reversible_losses": 3,
+      "rank": 1
+    },
+    {
+      "season": 2026,
+      "team_name": "The Comeback",
+      "weeks_played": 14,
+      "actual_points": 2899.5,
+      "optimal_points": 3108.5,
+      "points_left_behind": 209.0,
+      "lineup_efficiency": 93.28,
+      "actual_wins": 6,
+      "reversible_losses": 2,
+      "rank": 2
+    },
+    {
+      "season": 2026,
+      "team_name": "Purple People Eaters",
+      "weeks_played": 14,
+      "actual_points": 3038.25,
+      "optimal_points": 3281.75,
+      "points_left_behind": 243.5,
+      "lineup_efficiency": 92.58,
+      "actual_wins": 11,
+      "reversible_losses": 1,
+      "rank": 3
+    },
+    {
+      "season": 2026,
+      "team_name": "Henry Ruggs F1 team",
+      "weeks_played": 14,
+      "actual_points": 3112.25,
+      "optimal_points": 3374.0,
+      "points_left_behind": 261.75,
+      "lineup_efficiency": 92.24,
+      "actual_wins": 9,
+      "reversible_losses": 1,
+      "rank": 4
+    },
+    {
+      "season": 2026,
+      "team_name": "Football Betches",
+      "weeks_played": 14,
+      "actual_points": 3190.75,
+      "optimal_points": 3468.25,
+      "points_left_behind": 277.5,
+      "lineup_efficiency": 92.0,
+      "actual_wins": 10,
+      "reversible_losses": 3,
+      "rank": 5
+    },
+    {
+      "season": 2026,
+      "team_name": "B Team",
+      "weeks_played": 14,
+      "actual_points": 2792.25,
+      "optimal_points": 3044.5,
+      "points_left_behind": 252.25,
+      "lineup_efficiency": 91.71,
+      "actual_wins": 6,
+      "reversible_losses": 1,
+      "rank": 6
+    },
+    {
+      "season": 2026,
+      "team_name": "BAD ASH",
+      "weeks_played": 14,
+      "actual_points": 2842.25,
+      "optimal_points": 3118.75,
+      "points_left_behind": 276.5,
+      "lineup_efficiency": 91.13,
+      "actual_wins": 6,
+      "reversible_losses": 2,
+      "rank": 7
+    },
+    {
+      "season": 2026,
+      "team_name": "Austin Bowers",
+      "weeks_played": 14,
+      "actual_points": 2798.5,
+      "optimal_points": 3071.75,
+      "points_left_behind": 273.25,
+      "lineup_efficiency": 91.1,
+      "actual_wins": 4,
+      "reversible_losses": 2,
+      "rank": 8
+    },
+    {
+      "season": 2026,
+      "team_name": "Some Random Clown",
+      "weeks_played": 14,
+      "actual_points": 2929.5,
+      "optimal_points": 3217.0,
+      "points_left_behind": 287.5,
+      "lineup_efficiency": 91.06,
+      "actual_wins": 5,
+      "reversible_losses": 2,
+      "rank": 9
+    },
+    {
+      "season": 2026,
+      "team_name": "Tanking for Pitts and Giggles",
+      "weeks_played": 14,
+      "actual_points": 2914.75,
+      "optimal_points": 3206.0,
+      "points_left_behind": 291.25,
+      "lineup_efficiency": 90.92,
+      "actual_wins": 7,
+      "reversible_losses": 1,
+      "rank": 10
+    },
+    {
+      "season": 2026,
+      "team_name": "Gummie Bear",
+      "weeks_played": 14,
+      "actual_points": 2693.0,
+      "optimal_points": 2991.25,
+      "points_left_behind": 298.25,
+      "lineup_efficiency": 90.03,
+      "actual_wins": 5,
+      "reversible_losses": 2,
+      "rank": 11
+    },
+    {
+      "season": 2026,
+      "team_name": "The Drizzlin Shits!",
+      "weeks_played": 14,
+      "actual_points": 2919.0,
+      "optimal_points": 3258.0,
+      "points_left_behind": 339.0,
+      "lineup_efficiency": 89.59,
+      "actual_wins": 9,
+      "reversible_losses": 3,
+      "rank": 12
+    }
+  ]
+}
