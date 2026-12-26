@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>2026 Draft Results | Run This League</title>
+
+<link rel="icon" href="favicon.ico">
+
+<style>
+
+:root {
+    --red: #ba0c2f;
+    --red-bright: #e31837;
+    --bg: #101114;
+    --card: #1b1d22;
+    --card-alt: #24262d;
+    --text: #f5f5f5;
+    --muted: #aeb1bb;
+    --border: #393b43;
+    --header: #17191e;
+    --input: #24262d;
+    --hover: #292c34;
+}
+
+body.light {
+    --bg: #f2f3f6;
+    --card: #ffffff;
+    --card-alt: #f6f7f9;
+    --text: #18191d;
+    --muted: #616571;
+    --border: #d8dbe2;
+    --header: #ffffff;
+    --input: #ffffff;
+    --hover: #f1f2f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: background 0.2s, color 0.2s;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* HEADER */
+
+header {
+    background: var(--header);
+    border-bottom: 5px solid var(--red);
+    padding: 22px 30px;
+}
+
+.header-inner {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.brand-text p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.theme-toggle {
+    background: #292929;
+    color: white;
+    border: 1px solid #555;
+    padding: 8px 13px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.theme-toggle:hover {
+    background: var(--red);
+}
+
+/* NAVIGATION */
+
+nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    gap: 28px;
+    padding: 0 30px;
+    overflow-x: auto;
+}
+
+nav a {
+    display: inline-block;
+    padding: 17px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--red-bright);
+    border-bottom-color: var(--red);
+}
+
+/* MAIN */
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px 30px 70px;
+}
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: var(--red-bright);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.page-heading h2 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin: 10px 0 0;
+    max-width: 850px;
+    font-size: 14px;
+}
+
+/* SUMMARY CARDS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--red);
+    border-radius: 10px;
+    padding: 23px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 900;
+    margin-top: 8px;
+    line-height: 1.2;
+}
+
+.stat-detail {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* PANELS */
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.panel-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.panel-body {
+    padding: 24px;
+}
+
+/* FILTERS */
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1.3fr 1fr 1fr 1fr;
+    gap: 15px;
+    align-items: end;
+}
+
+.filter-group {
+    min-width: 0;
+}
+
+.filter-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    background: var(--input);
+    color: var(--text);
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: var(--red-bright);
+}
+
+.filter-group input::placeholder {
+    color: var(--muted);
+}
+
+.reset-button {
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    min-height: 43px;
+    padding: 10px 18px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.reset-button:hover {
+    background: var(--red-bright);
+}
+
+/* TABLE */
+
+.table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.table-toolbar h3 {
+    margin: 0;
+    font-size: 17px;
+    text-transform: uppercase;
+}
+
+.results-count {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+thead {
+    background: var(--card-alt);
+}
+
+th {
+    text-align: left;
+    padding: 15px 18px;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+}
+
+th.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+th.sortable:hover {
+    color: var(--red-bright);
+}
+
+th.sortable:focus-visible {
+    outline: 2px solid var(--red-bright);
+    outline-offset: -3px;
+}
+
+td {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: var(--hover);
+}
+
+.pick-number {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--red-bright);
+}
+
+.round-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-weight: 800;
+    font-size: 12px;
+    min-width: 42px;
+    text-align: center;
+}
+
+.player-name {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.position-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.team-name {
+    font-weight: 700;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 55px 20px;
+    color: var(--muted);
+}
+
+.empty-state h3 {
+    color: var(--text);
+}
+
+.loading {
+    padding: 45px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.error-message {
+    padding: 25px;
+    color: #ff7373;
+    font-weight: 700;
+}
+
+.info-note {
+    padding: 17px 24px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer strong {
+    color: var(--red-bright);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .filter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    main {
+        padding: 25px 16px 50px;
+    }
+
+    header {
+        padding: 18px 16px;
+    }
+
+    .nav-inner {
+        padding: 0 16px;
+        gap: 22px;
+    }
+}
+
+@media (max-width: 520px) {
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-text h1 {
+        font-size: 19px;
+    }
+
+    .brand-text p {
+        font-size: 9px;
+    }
+
+    .theme-toggle {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-value {
+        font-size: 25px;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-body,
+    .panel-header,
+    .table-toolbar {
+        padding: 17px;
+    }
+
+    .table-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+
+        <div class="brand">
+            <img src="logo.png" alt="Run This League Logo">
+
+            <div class="brand-text">
+                <h1>Run This League</h1>
+                <p>Fantasy Football Analytics</p>
+            </div>
+        </div>
+
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+        >
+            Light Mode
+        </button>
+
+    </div>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html">Home</a>
+        <a href="teams.html">Team Analytics</a>
+        <a href="weekly.html">Weekly Analysis</a>
+        <a href="weekly-hindsight.html">Weekly Hindsight</a>
+
+        <a
+            href="draft-results.html"
+            class="active"
+            aria-current="page"
+        >
+            Draft Results
+        </a>
+    </div>
+</nav>
+
+<main>
+
+    <section class="page-heading">
+        <div class="eyebrow">Draft History</div>
+
+        <h2>2026 Draft Results</h2>
+
+        <p>
+            Every selection. Every round. Every team.
+            Explore the complete 2026 Run This League draft,
+            including the original team that selected each player.
+        </p>
+    </section>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-label">Total Draft Picks</div>
+            <div class="stat-value" id="totalPicks">--</div>
+            <div class="stat-detail">Players selected</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Draft Rounds</div>
+            <div class="stat-value" id="totalRounds">--</div>
+            <div class="stat-detail">Complete draft</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Fantasy Teams</div>
+            <div class="stat-value" id="totalTeams">--</div>
+            <div class="stat-detail">League participants</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Draft Season</div>
+            <div class="stat-value" id="seasonDisplay">2026</div>
+            <div class="stat-detail">Historical draft archive</div>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <div class="panel-title">Draft Explorer</div>
+
+            <div class="panel-subtitle">
+                Search and filter draft selections
+            </div>
+        </div>
+
+        <div class="panel-body">
+
+            <div class="filter-grid">
+
+                <div class="filter-group">
+                    <label for="playerSearch">Search Player</label>
+
+                    <input
+                        type="search"
+                        id="playerSearch"
+                        placeholder="Enter player name..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="teamFilter">Drafting Team</label>
+
+                    <select id="teamFilter">
+                        <option value="">All Teams</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="positionFilter">Position</label>
+
+                    <select id="positionFilter">
+
+                        <option value="">All Positions</option>
+
+                        <optgroup label="Position Groups">
+                            <option value="OFFENSE">All Offense</option>
+                            <option value="DEFENSE">All Defense</option>
+                        </optgroup>
+
+                        <optgroup label="Offensive Positions">
+                            <option value="QB">QB</option>
+                            <option value="RB">RB</option>
+                            <option value="WR">WR</option>
+                            <option value="TE">TE</option>
+                            <option value="WT">WT (WR/TE)</option>
+                            <option value="WRT">WRT (WR/RB/TE)</option>
+                        </optgroup>
+
+                        <optgroup label="Defensive Positions">
+                            <option value="DB">DB</option>
+                            <option value="DL">DL</option>
+                            <option value="LB">LB</option>
+                        </optgroup>
+
+                        <optgroup label="Special Teams">
+                            <option value="K">K</option>
+                        </optgroup>
+
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="roundFilter">Draft Round</label>
+
+                    <select id="roundFilter">
+                        <option value="">All Rounds</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="seasonFilter">Season</label>
+
+                    <select id="seasonFilter">
+                        <option value="2026">2026 (Through Week 14)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div style="margin-top:18px;max-width:180px;">
+                <button
+                    class="reset-button"
+                    id="resetFilters"
+                    type="button"
+                >
+                    Reset Filters
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="table-toolbar">
+
+            <h3>Complete Draft Board</h3>
+
+	<button
+    type="button"
+    class="reset-button"
+    id="downloadCsv"
+    style="width:auto; min-width:0; padding:7px 14px; font-size:12px; height:auto; flex:none; align-self:center;"
+>
+    Download CSV
+</button>
+
+
+            <div
+                class="results-count"
+                id="resultsCount"
+                aria-live="polite"
+            >
+                Loading draft results...
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+
+                        <th
+                            class="sortable"
+                            data-sort="overall_pick"
+                            tabindex="0"
+                            aria-sort="ascending"
+                        >
+                            Pick
+                        </th>
+
+                        <th
+                            class="sortable"
+                            data-sort="round"
+                            tabindex="0"
+                        >
+                            Round
+                        </th>
+
+                        <th
+                            class="sortable"
+                            data-sort="player_name"
+                            tabindex="0"
+                        >
+                            Player
+                        </th>
+
+                        <th
+                            class="sortable"
+                            data-sort="position"
+                            tabindex="0"
+                        >
+                            Position
+                        </th>
+
+                        <th
+                            class="sortable"
+                            data-sort="draft_team_name"
+                            tabindex="0"
+                        >
+                            Drafted By
+                        </th>
+			
+			<th
+class="sortable"
+data-sort="season_points"
+tabindex="0"
+>
+Season Points
+</th>
+
+<th
+class="sortable"
+data-sort="games_played"
+tabindex="0"
+>
+GP
+</th>
+
+<th
+class="sortable"
+data-sort="points_per_game"
+tabindex="0"
+>
+PPG
+</th>
+
+                    </tr>
+                </thead>
+
+                <tbody id="draftTableBody">
+
+                    <tr>
+                        <td colspan="8" class="loading">
+                            Loading 2026 draft results...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="info-note">
+
+            <strong>About this data:</strong>
+
+<br><br>
+<strong>2026 Player Performance:</strong>
+Season Points reflect Yahoo fantasy scoring through Week 14.
+Games Played counts games with recorded NFL offensive,
+defensive, or special teams snaps.
+Points Per Game equals Season Points divided by Games Played.
+Missing participation data is displayed as 0 GP for convenience,
+but does not confirm that a player played zero games.
+PPG is unavailable when participation data is missing.
+These statistics do not represent the full 2026 season.
+
+            Drafting teams reflect the original team that selected
+            each player during the 2026 draft.
+
+            Later trades and roster changes do not change
+            the original drafting team.
+
+            Players with multiple Yahoo positions may qualify
+            for multiple position filters.
+
+            Kickers are excluded from both All Offense
+            and All Defense.
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>RUN THIS LEAGUE</strong>
+    <br>
+    Fantasy Football Analytics
+    <br><br>
+    2026 Draft Results
+</footer>
+
+<script>
+
+"use strict";
+
+/* ==========================================================
+   CONFIGURATION
+   ========================================================== */
+
+const DATA_FILE = "data/draft_results_2026_enriched.json";
+
+let draftData = [];
+let teamsData = [];
+
+let currentSort = "overall_pick";
+let sortAscending = true;
+
+/* ==========================================================
+   ELEMENTS
+   ========================================================== */
+
+const playerSearch = document.getElementById("playerSearch");
+const teamFilter = document.getElementById("teamFilter");
+const positionFilter = document.getElementById("positionFilter");
+const roundFilter = document.getElementById("roundFilter");
+const seasonFilter = document.getElementById("seasonFilter");
+const resetFiltersButton = document.getElementById("resetFilters");
+const tableBody = document.getElementById("draftTableBody");
+const resultsCount = document.getElementById("resultsCount");
+const themeToggle = document.getElementById("themeToggle");
+
+/* ==========================================================
+   POSITION ELIGIBILITY
+
+   Yahoo may return:
+   WR
+   WR,CB
+   LB,DE
+   DB,S
+   DL,LB,DE
+
+   We preserve the raw Yahoo position string but normalize
+   each position into the league's starting-slot categories.
+
+   A player may qualify for more than one category.
+   ========================================================== */
+
+const POSITION_GROUPS = {
+
+    QB: new Set(["QB"]),
+
+    RB: new Set(["RB"]),
+
+    WR: new Set(["WR"]),
+
+    TE: new Set(["TE"]),
+
+    DB: new Set([
+        "DB",
+        "CB",
+        "S",
+        "FS",
+        "SS"
+    ]),
+
+    DL: new Set([
+        "DL",
+        "DE",
+        "DT",
+        "NT"
+    ]),
+
+    LB: new Set([
+        "LB",
+        "ILB",
+        "OLB",
+        "MLB"
+    ]),
+
+    K: new Set(["K"])
+
+};
+
+const OFFENSE_POSITIONS = new Set([
+    "QB",
+    "RB",
+    "WR",
+    "TE"
+]);
+
+const DEFENSE_POSITIONS = new Set([
+    "DB",
+    "DL",
+    "LB"
+]);
+
+function getRawPositions(positionString) {
+
+    return String(positionString || "")
+        .toUpperCase()
+        .split(",")
+        .map(position => position.trim())
+        .filter(Boolean);
+
+}
+
+function getEligiblePositions(player) {
+
+    const rawPositions = getRawPositions(player.position);
+
+    const eligible = new Set();
+
+    for (const [category, yahooPositions] of
+        Object.entries(POSITION_GROUPS)) {
+
+        if (
+            rawPositions.some(
+                position => yahooPositions.has(position)
+            )
+        ) {
+            eligible.add(category);
+        }
+
+    }
+
+    return eligible;
+
+}
+
+function matchesPositionFilter(player, selectedPosition) {
+
+    if (!selectedPosition) {
+        return true;
+    }
+
+    const eligible = getEligiblePositions(player);
+
+    if (selectedPosition === "OFFENSE") {
+
+        return [...eligible].some(
+            position => OFFENSE_POSITIONS.has(position)
+        );
+
+    }
+
+    if (selectedPosition === "DEFENSE") {
+
+        return [...eligible].some(
+            position => DEFENSE_POSITIONS.has(position)
+        );
+
+    }
+
+    if (selectedPosition === "WT") {
+
+        return (
+            eligible.has("WR") ||
+            eligible.has("TE")
+        );
+
+    }
+
+    if (selectedPosition === "WRT") {
+
+        return (
+            eligible.has("WR") ||
+            eligible.has("RB") ||
+            eligible.has("TE")
+        );
+
+    }
+
+    return eligible.has(selectedPosition);
+
+}
+
+/* ==========================================================
+   HTML SAFETY
+   ========================================================== */
+
+function escapeHTML(value) {
+
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+}
+
+/* ==========================================================
+   THEME
+   ========================================================== */
+
+function applyTheme(theme) {
+
+    const light = theme === "light";
+
+    document.body.classList.toggle("light", light);
+
+    themeToggle.textContent = light
+        ? "Dark Mode"
+        : "Light Mode";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        light ? "Switch to dark mode" : "Switch to light mode"
+    );
+
+}
+
+let savedTheme = "dark";
+
+try {
+
+    savedTheme = localStorage.getItem("rtl-theme") || "dark";
+
+} catch (error) {
+
+    console.warn("Theme preference unavailable.");
+
+}
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", function() {
+
+    const newTheme = document.body.classList.contains("light")
+        ? "dark"
+        : "light";
+
+    applyTheme(newTheme);
+
+    try {
+        localStorage.setItem("rtl-theme", newTheme);
+    } catch (error) {
+        console.warn("Unable to save theme preference.");
+    }
+
+});
+
+/* ==========================================================
+   LOAD DATA
+   ========================================================== */
+
+async function loadDraftData() {
+
+    try {
+
+        const response = await fetch(DATA_FILE, {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (
+            !data ||
+            !Array.isArray(data.draft_results) ||
+            !Array.isArray(data.teams)
+        ) {
+            throw new Error("Unexpected JSON structure");
+        }
+
+        if (
+            Number(data.season) !== 2026 ||
+            data.draft_results.length !== 252 ||
+            data.teams.length !== 12
+        ) {
+            throw new Error("Draft coverage validation failed");
+        }
+
+        const picks = new Set(
+            data.draft_results.map(
+                player => Number(player.overall_pick)
+            )
+        );
+
+        if (
+            picks.size !== 252 ||
+            !Array.from(
+                { length: 252 },
+                (_, index) => index + 1
+            ).every(pick => picks.has(pick))
+        ) {
+            throw new Error("Incomplete draft pick sequence");
+        }
+
+        draftData = data.draft_results;
+        teamsData = data.teams;
+
+        updateSummary(data);
+        populateFilters();
+        renderDraftTable();
+
+        console.log(
+            "Draft loaded successfully:",
+            draftData.length,
+            "players"
+        );
+
+    } catch (error) {
+
+        console.error("Draft loading error:", error);
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="5" class="error-message">
+                    Unable to load the 2026 draft results.
+                    Verify that the JSON file exists and
+                    the website is running through a web server.
+                </td>
+            </tr>
+        `;
+
+        resultsCount.textContent = "Data unavailable";
+
+    }
+
+}
+
+/* ==========================================================
+   SUMMARY
+   ========================================================== */
+
+function updateSummary(data) {
+
+    document.getElementById("totalPicks").textContent =
+        data.draft_results.length;
+
+    document.getElementById("totalRounds").textContent =
+        data.total_rounds;
+
+    document.getElementById("totalTeams").textContent =
+        data.teams.length;
+
+    document.getElementById("seasonDisplay").textContent =
+        data.season;
+
+}
+
+/* ==========================================================
+   FILTER OPTIONS
+   ========================================================== */
+
+function populateFilters() {
+
+    teamFilter.innerHTML =
+        '<option value="">All Teams</option>';
+
+    const sortedTeams = [...teamsData].sort(
+        (a, b) => String(a.team_name).localeCompare(
+            String(b.team_name)
+        )
+    );
+
+    sortedTeams.forEach(team => {
+
+        const option = document.createElement("option");
+
+        option.value = String(team.team_id);
+        option.textContent = team.team_name;
+
+        teamFilter.appendChild(option);
+
+    });
+
+    // Position choices are intentionally defined in HTML.
+    // Raw multi-position combinations are NOT added here.
+
+    roundFilter.innerHTML =
+        '<option value="">All Rounds</option>';
+
+    const rounds = [
+        ...new Set(
+            draftData.map(player => Number(player.round))
+        )
+    ].sort((a, b) => a - b);
+
+    rounds.forEach(round => {
+
+        const option = document.createElement("option");
+
+        option.value = String(round);
+        option.textContent = "Round " + round;
+
+        roundFilter.appendChild(option);
+
+    });
+
+}
+
+/* ==========================================================
+   FILTERING
+   ========================================================== */
+
+function getFilteredDraftData() {
+
+    const searchText = playerSearch.value
+        .trim()
+        .toLowerCase();
+
+    const selectedTeam = teamFilter.value;
+    const selectedPosition = positionFilter.value;
+    const selectedRound = roundFilter.value;
+
+    return draftData.filter(player => {
+
+        const matchesName =
+            String(player.player_name || "")
+                .toLowerCase()
+                .includes(searchText);
+
+        const matchesTeam =
+            !selectedTeam ||
+            String(player.draft_team_id) === selectedTeam;
+
+        const matchesPosition =
+            matchesPositionFilter(player, selectedPosition);
+
+        const matchesRound =
+            !selectedRound ||
+            String(player.round) === selectedRound;
+
+        return (
+            matchesName &&
+            matchesTeam &&
+            matchesPosition &&
+            matchesRound
+        );
+
+    });
+
+}
+
+/* ==========================================================
+   SORTING
+   ========================================================== */
+
+function sortDraftData(players) {
+
+    const numericColumns = new Set([
+        "overall_pick",
+        "round",
+        "season_points",
+        "games_played",
+        "points_per_game"
+    ]);
+
+    return [...players].sort((a, b) => {
+
+        const zeroSortColumns = new Set([
+    "games_played",
+    "points_per_game"
+]);
+
+const valueA =
+    zeroSortColumns.has(currentSort) && a[currentSort] == null
+        ? 0
+        : a[currentSort];
+
+const valueB =
+    zeroSortColumns.has(currentSort) && b[currentSort] == null
+        ? 0
+        : b[currentSort];
+
+        const missingA =
+            valueA === null ||
+            valueA === undefined ||
+            valueA === "";
+
+        const missingB =
+            valueB === null ||
+            valueB === undefined ||
+            valueB === "";
+
+        // Missing values always appear at the bottom.
+        if (missingA !== missingB) {
+            return missingA ? 1 : -1;
+        }
+
+        let comparison = 0;
+
+        if (!missingA && !missingB) {
+
+            if (numericColumns.has(currentSort)) {
+
+                comparison =
+                    Number(valueA) - Number(valueB);
+
+            } else {
+
+                comparison = String(valueA).localeCompare(
+                    String(valueB),
+                    undefined,
+                    { sensitivity: "base" }
+                );
+
+            }
+        }
+
+        // Keep draft order stable when values are equal.
+        if (comparison === 0) {
+            comparison =
+                Number(a.overall_pick) -
+                Number(b.overall_pick);
+        }
+
+        return sortAscending
+            ? comparison
+            : -comparison;
+
+    });
+
+}
+
+/* ==========================================================
+   RENDER TABLE
+   ========================================================== */
+
+function renderDraftTable() {
+
+    const filtered = getFilteredDraftData();
+
+    const sorted = sortDraftData(filtered);
+
+    resultsCount.textContent =
+        `Showing ${sorted.length} of ${draftData.length} picks`;
+
+    if (sorted.length === 0) {
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="8">
+                    <div class="empty-state">
+                        <h3>No Draft Picks Found</h3>
+                        <p>
+                            Try changing your search
+                            or resetting the filters.
+                        </p>
+                    </div>
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    tableBody.innerHTML = sorted.map(player => {
+
+        const pick = Number(player.overall_pick);
+        const round = Number(player.round);
+
+        const name = escapeHTML(player.player_name);
+        const position = escapeHTML(player.position);
+        const team = escapeHTML(player.draft_team_name);
+
+	const seasonPoints =
+    player.season_points == null
+        ? "0.00"
+        : Number(player.season_points).toFixed(2);
+
+const gamesPlayed =
+    player.games_played == null
+        ? "0"
+        : String(player.games_played);
+
+const pointsPerGame =
+    player.points_per_game == null
+        ? "0.00"
+        : Number(player.points_per_game).toFixed(2);
+
+        return `
+            <tr>
+
+                <td>
+                    <span class="pick-number">
+                        #${pick}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="round-badge">
+                        ${round}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="player-name">
+                        ${name}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="position-badge">
+                        ${position}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="team-name">
+                        ${team}
+                    </span>
+                </td>
+
+		<td>
+${seasonPoints}
+</td>
+
+<td>
+${gamesPlayed}
+</td>
+
+<td>
+${pointsPerGame}
+</td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+/* ==========================================================
+   SORT HEADERS
+   ========================================================== */
+
+function updateSortHeaders() {
+
+    document.querySelectorAll("th.sortable").forEach(header => {
+
+        const column = header.dataset.sort;
+
+        if (column === currentSort) {
+
+            header.setAttribute(
+                "aria-sort",
+                sortAscending ? "ascending" : "descending"
+            );
+
+        } else {
+
+            header.removeAttribute("aria-sort");
+
+        }
+
+    });
+
+}
+
+function changeSort(column) {
+
+    if (currentSort === column) {
+
+        sortAscending = !sortAscending;
+
+    } else {
+
+        currentSort = column;
+        sortAscending = true;
+
+    }
+
+    updateSortHeaders();
+    renderDraftTable();
+
+}
+
+document.querySelectorAll("th.sortable").forEach(header => {
+
+    header.addEventListener("click", function() {
+        changeSort(header.dataset.sort);
+    });
+
+    header.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter" || event.key === " ") {
+
+            event.preventDefault();
+            changeSort(header.dataset.sort);
+
+        }
+
+    });
+
+});
+
+/* ==========================================================
+   FILTER EVENTS
+   ========================================================== */
+
+playerSearch.addEventListener("input", renderDraftTable);
+
+teamFilter.addEventListener("change", renderDraftTable);
+
+positionFilter.addEventListener("change", renderDraftTable);
+
+roundFilter.addEventListener("change", renderDraftTable);
+
+/* ==========================================================
+   RESET
+   ========================================================== */
+
+resetFiltersButton.addEventListener("click", function() {
+
+    playerSearch.value = "";
+    teamFilter.value = "";
+    positionFilter.value = "";
+    roundFilter.value = "";
+
+    currentSort = "overall_pick";
+    sortAscending = true;
+
+    updateSortHeaders();
+    renderDraftTable();
+
+});
+
+/* ==========================================================
+   SEASON
+   ========================================================== */
+
+seasonFilter.addEventListener("change", function() {
+
+    // Future historical seasons can be connected here.
+    // Currently only the validated 2026 dataset is loaded.
+
+    console.log("Selected season:", seasonFilter.value);
+
+});
+
+/* ==========================================================
+   INITIALIZE
+   ========================================================== */
+
+loadDraftData();
+
+/* ==========================================================
+DOWNLOAD FILTERED DRAFT RESULTS AS CSV
+========================================================== */
+
+document.getElementById("downloadCsv").addEventListener("click", function() {
+
+    // Get currently filtered and sorted players
+    const players = sortDraftData(getFilteredDraftData());
+
+    // CSV column headers
+    const headers = [
+        "Pick",
+        "Round",
+        "Player",
+        "Position",
+        "Drafted By",
+        "Season Points",
+        "GP",
+        "PPG"
+    ];
+
+    // Protect text from CSV formatting issues and spreadsheet formulas
+    function csvText(value) {
+        let text = String(value ?? "");
+
+        if (/^[\s]*[=+\-@]/.test(text)) {
+            text = "'" + text;
+        }
+
+        return '"' + text.replace(/"/g, '""') + '"';
+    }
+
+    // Convert each player into a CSV row
+    const rows = players.map(player => {
+
+        const points = player.season_points == null
+            ? ""
+            : Number(player.season_points).toFixed(2);
+
+        const gp = player.games_played == null
+            ? ""
+            : Number(player.games_played);
+
+        const ppg = player.points_per_game == null
+            ? ""
+            : Number(player.points_per_game).toFixed(2);
+
+        return [
+            Number(player.overall_pick),
+            Number(player.round),
+            csvText(player.player_name),
+            csvText(player.position),
+            csvText(player.draft_team_name),
+            points,
+            gp,
+            ppg
+        ].join(",");
+
+    });
+
+    // Build the CSV
+    const csv = [
+        headers.map(csvText).join(","),
+        ...rows
+    ].join("\r\n");
+
+    // UTF-8 BOM helps Excel recognize special characters
+    const blob = new Blob(
+        ["\uFEFF", csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    // Create a temporary download link
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "run_this_league_draft_2026_filtered.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // Release the temporary URL
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+});
+
+
+</script>
+
+</body>
+</html>
