@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+
+<title>Rankings History | Run This League</title>
+
+<style>
+
+/* ============================================================
+   RUN THIS LEAGUE - OFFICIAL THEME
+============================================================ */
+
+:root {
+    --red: #BA0C2F;
+    --black: #000000;
+    --silver: #A7A8AA;
+    --white: #FFFFFF;
+
+    --bg: #F4F5F7;
+    --card: #FFFFFF;
+    --text: #171717;
+    --muted: #666666;
+    --border: #DDDDDD;
+
+    --panel2: #F0F1F4;
+    --chart-grid: #D5D7DC;
+    --chart-label: #666666;
+}
+
+body.dark {
+    --bg: #111111;
+    --card: #1E1E1E;
+    --text: #F5F5F5;
+    --muted: #BBBBBB;
+    --border: #383838;
+
+    --panel2: #292929;
+    --chart-grid: #393943;
+    --chart-label: #B8B8C4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: var(--bg);
+    color: var(--text);
+
+    transition: background 0.2s, color 0.2s;
+}
+
+button,
+select {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ============================================================
+   OFFICIAL RTL HEADER
+============================================================ */
+
+header {
+    background: var(--black);
+    color: white;
+
+    padding: 22px 30px;
+    border-bottom: 5px solid var(--red);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-icon {
+    width: 60px;
+    height: 60px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--silver);
+    margin-top: 5px;
+}
+
+.theme-toggle {
+    background: #292929;
+    color: white;
+
+    border: 1px solid #555;
+    border-radius: 6px;
+
+    padding: 10px 16px;
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+.theme-toggle:hover {
+    border-color: var(--silver);
+}
+
+/* ============================================================
+   OFFICIAL RTL NAVIGATION
+============================================================ */
+
+nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    max-width: 1400px;
+    margin: auto;
+
+    display: flex;
+    gap: 30px;
+
+    padding: 15px 30px;
+
+    overflow-x: auto;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+
+    font-weight: bold;
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--red);
+}
+
+/* ============================================================
+   MAIN CONTENT
+============================================================ */
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px 30px;
+}
+
+.page-title {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.page-description {
+    color: var(--muted);
+    margin: 0 0 30px;
+    line-height: 1.6;
+}
+
+.chart-panel {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 25px;
+}
+
+.section-title {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 20px;
+}
+
+/* ============================================================
+   CONTROLS
+============================================================ */
+
+.controls {
+    display: flex;
+    gap: 14px;
+
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+button,
+select {
+    background: var(--panel2);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+button:hover,
+select:hover {
+    border-color: var(--red);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+}
+
+.primary {
+    background: var(--red);
+    border-color: var(--red);
+
+    color: white;
+    font-weight: bold;
+}
+
+.primary:hover {
+    background: #D10D36;
+}
+
+.week-control {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#weekSlider {
+    width: min(250px, 50vw);
+    accent-color: var(--red);
+}
+
+#weekLabel {
+    font-size: 18px;
+    font-weight: bold;
+
+    color: var(--red);
+    min-width: 85px;
+}
+
+/* ============================================================
+   SVG CHART
+============================================================ */
+
+.chart-wrap {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+}
+
+#bumpChart {
+    display: block;
+
+    width: 100%;
+    min-width: 750px;
+    height: auto;
+}
+
+.grid-line {
+    stroke: var(--chart-grid);
+    stroke-width: 1;
+}
+
+.axis-label {
+    fill: var(--chart-label);
+    font-size: 13px;
+}
+
+.team-line {
+    fill: none;
+
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    cursor: pointer;
+
+    transition: opacity 0.2s;
+}
+
+.team-dot {
+    cursor: pointer;
+}
+
+.team-label {
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ============================================================
+   TOOLTIPS
+============================================================ */
+
+.tooltip {
+    position: absolute;
+    display: none;
+
+    pointer-events: none;
+
+    background: #101014;
+    color: white;
+
+    border: 1px solid #777;
+    border-radius: 8px;
+
+    padding: 12px;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    z-index: 10;
+
+    box-shadow: 0 8px 25px #0009;
+    max-width: 240px;
+}
+
+/* ============================================================
+   TEAM LEGEND
+============================================================ */
+
+.legend {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: var(--panel2);
+
+    padding: 11px;
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    border: 1px solid transparent;
+
+    font-size: 13px;
+    text-align: left;
+    color: var(--text);
+}
+
+.legend-item:hover {
+    border-color: var(--silver);
+}
+
+.legend-item.active {
+    border-color: var(--red);
+    background: rgba(186,12,47,0.12);
+}
+
+.color-dot {
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.status {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+footer {
+    text-align: center;
+    padding: 30px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 650px) {
+
+    main {
+        padding: 22px 15px;
+    }
+
+    .chart-panel {
+        padding: 12px;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .week-control {
+        justify-content: center;
+    }
+
+    .nav-content {
+        gap: 15px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    header {
+        padding: 18px 15px;
+    }
+
+    .header-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .subtitle {
+        font-size: 9px;
+    }
+
+    .theme-toggle {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .page-title {
+        font-size: 25px;
+    }
+}
+
+</style>
+
+<link rel="stylesheet" href="css/shared.css">
+
+<link rel="stylesheet" href="css/mobile-nav.css">
+</head>
+
+<body>
+
+<!-- ============================================================
+     OFFICIAL RUN THIS LEAGUE HEADER
+============================================================ -->
+
+<header>
+
+    <div class="header-content">
+
+        <div>
+
+            <div class="logo-with-icon">
+
+                <img
+                    src="logo.png"
+                    alt="Run This League Championship Belt"
+                    class="header-icon"
+                >
+
+                <div class="logo">
+                    RUN THIS <span>LEAGUE</span>
+                </div>
+
+            </div>
+
+            <div class="subtitle">
+                FANTASY FOOTBALL ANALYTICS
+            </div>
+
+        </div>
+
+        <button
+            class="theme-toggle"
+            type="button"
+            onclick="toggleTheme()"
+        >
+            ☀ / ☾ Theme
+        </button>
+
+    </div>
+
+</header>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+
+<nav class="rtl-nav" aria-label="Main navigation">
+    <div class="rtl-nav-inner">
+        <button class="rtl-menu-toggle"
+                type="button"
+                aria-controls="rtl-nav-links"
+                aria-expanded="false">
+            &#9776; Menu
+        </button>
+        <div class="rtl-nav-links" id="rtl-nav-links">
+            <a href="index.html">Home</a>
+            <a href="teams.html">Team Analytics</a>
+            <a href="weekly.html">Weekly Analysis</a>
+            <a href="weekly-hindsight.html">Weekly Hindsight</a>
+            <a href="draft-results.html">Draft Results</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================================
+     MAIN CONTENT
+============================================================ -->
+
+<main>
+
+    <h1 class="page-title">
+        2026 Rankings History
+    </h1>
+
+    <p class="page-description">
+        Fourteen weeks. Twelve teams.
+        One battle for fantasy supremacy.
+        Follow every rise, collapse, and comeback
+        throughout the season.
+    </p>
+
+    <section class="chart-panel">
+
+        <h2 class="section-title">
+            The Rankings Wars
+        </h2>
+
+        <div class="controls">
+
+            <div>
+
+                <label for="teamSelect">
+                    Highlight Team:
+                </label>
+
+                <select id="teamSelect">
+                    <option value="all">
+                        All Teams
+                    </option>
+                </select>
+
+            </div>
+
+            <div class="week-control">
+
+                <button
+                    id="playButton"
+                    class="primary"
+                    type="button"
+                >
+                    ▶ Play Season
+                </button>
+
+                <label
+                    for="weekSlider"
+                    id="weekLabel"
+                >
+                    Week 14
+                </label>
+
+                <input
+                    type="range"
+                    id="weekSlider"
+                    min="1"
+                    max="14"
+                    value="14"
+                >
+
+                <button
+                    id="resetButton"
+                    type="button"
+                >
+                    Reset
+                </button>
+
+            </div>
+
+        </div>
+
+        <div
+            class="chart-wrap"
+            id="chartWrap"
+        >
+
+            <svg
+                id="bumpChart"
+                viewBox="0 0 1250 720"
+                role="img"
+                aria-label="Fantasy football rankings by week"
+            ></svg>
+
+            <div
+                class="tooltip"
+                id="tooltip"
+            ></div>
+
+        </div>
+
+        <div
+            class="legend"
+            id="legend"
+        ></div>
+
+        <div
+            class="status"
+            id="status"
+            aria-live="polite"
+        >
+            Loading rankings...
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    RUN THIS LEAGUE | 2026 FANTASY ANALYTICS
+</footer>
+
+<script>
+"use strict";
+
+// ============================================================
+// RUN THIS LEAGUE
+// ORIGINAL SVG RANKINGS ANIMATION
+// ============================================================
+
+const DATA_URL = "data/rankings_history_2026.json";
+
+const svg = document.getElementById("bumpChart");
+const legend = document.getElementById("legend");
+const select = document.getElementById("teamSelect");
+const slider = document.getElementById("weekSlider");
+const weekLabel = document.getElementById("weekLabel");
+
+const playButton = document.getElementById("playButton");
+const resetButton = document.getElementById("resetButton");
+
+const tooltip = document.getElementById("tooltip");
+const chartWrap = document.getElementById("chartWrap");
+const statusBox = document.getElementById("status");
+
+const NS = "http://www.w3.org/2000/svg";
+
+const COLORS = [
+    "#ff4565", "#38bdf8", "#fbbf24", "#34d399",
+    "#c084fc", "#fb923c", "#f472b6", "#22d3ee",
+    "#a3e635", "#818cf8", "#facc15", "#2dd4bf"
+];
+
+const WIDTH = 1250;
+const HEIGHT = 720;
+
+const LEFT = 65;
+const RIGHT = 250;
+const TOP = 45;
+const BOTTOM = 65;
+
+const PLOT_WIDTH = WIDTH - LEFT - RIGHT;
+const PLOT_HEIGHT = HEIGHT - TOP - BOTTOM;
+
+let rankings = [];
+let teams = [];
+
+let teamHistory = new Map();
+let graphics = new Map();
+
+let selectedTeam = "all";
+let currentPosition = 14;
+
+let playing = false;
+let animationFrame = null;
+let previousTimestamp = null;
+
+let millisecondsPerWeek = 1000;
+
+// ============================================================
+// OFFICIAL RTL THEME
+// ============================================================
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "rtl-theme",
+        document.body.classList.contains("dark")
+            ? "dark"
+            : "light"
+    );
+}
+
+if (localStorage.getItem("rtl-theme") === "dark") {
+    document.body.classList.add("dark");
+}
+
+// ============================================================
+// SVG HELPERS
+// ============================================================
+
+function makeSVG(tag, attributes = {}) {
+
+    const element = document.createElementNS(NS, tag);
+
+    for (const [key, value] of Object.entries(attributes)) {
+        element.setAttribute(key, value);
+    }
+
+    return element;
+}
+
+function xPosition(week) {
+    return LEFT + ((week - 1) / 13) * PLOT_WIDTH;
+}
+
+function yPosition(rank) {
+    return TOP + ((rank - 1) / 11) * PLOT_HEIGHT;
+}
+
+function getColor(teamKey) {
+
+    const index = teams.findIndex(
+        team => team.key === teamKey
+    );
+
+    return COLORS[index % COLORS.length];
+}
+
+function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+}
+
+function interpolate(a, b, progress) {
+    return a + (b - a) * progress;
+}
+
+function easeInOut(t) {
+    return t * t * (3 - 2 * t);
+}
+
+// ============================================================
+// DATA ACCESS
+// ============================================================
+
+function getTeamRows(teamKey) {
+    return teamHistory.get(teamKey) || [];
+}
+
+function getInterpolatedRank(teamKey, position) {
+
+    const rows = getTeamRows(teamKey);
+
+    const lowerWeek = Math.floor(position);
+    const upperWeek = Math.min(14, lowerWeek + 1);
+
+    const lower = rows[lowerWeek - 1];
+    const upper = rows[upperWeek - 1];
+
+    if (!lower) return 12;
+    if (!upper) return lower.rank;
+
+    const fraction = easeInOut(
+        position - lowerWeek
+    );
+
+    return interpolate(
+        lower.rank,
+        upper.rank,
+        fraction
+    );
+}
+
+// ============================================================
+// AXES
+// ============================================================
+
+function drawAxes() {
+
+    for (let rank = 1; rank <= 12; rank++) {
+
+        const y = yPosition(rank);
+
+        svg.appendChild(makeSVG("line", {
+            x1: LEFT,
+            y1: y,
+            x2: WIDTH - RIGHT,
+            y2: y,
+            class: "grid-line"
+        }));
+
+        const label = makeSVG("text", {
+            x: LEFT - 20,
+            y: y + 5,
+            "text-anchor": "end",
+            class: "axis-label"
+        });
+
+        label.textContent = `#${rank}`;
+
+        svg.appendChild(label);
+    }
+
+    for (let week = 1; week <= 14; week++) {
+
+        const label = makeSVG("text", {
+            x: xPosition(week),
+            y: HEIGHT - 25,
+            "text-anchor": "middle",
+            class: "axis-label"
+        });
+
+        label.textContent = week;
+
+        svg.appendChild(label);
+    }
+
+    const title = makeSVG("text", {
+        x: LEFT + PLOT_WIDTH / 2,
+        y: HEIGHT - 4,
+        "text-anchor": "middle",
+        class: "axis-label"
+    });
+
+    title.textContent = "WEEK";
+
+    svg.appendChild(title);
+}
+
+// ============================================================
+// TOOLTIPS
+// ============================================================
+
+function showTooltip(event, row) {
+
+    tooltip.replaceChildren();
+
+    const title = document.createElement("strong");
+
+    title.textContent = row.team_name;
+
+    tooltip.appendChild(title);
+
+    const details = [
+        `Week: ${row.week}`,
+        `Rank: #${row.rank}`,
+        `Record: ${row.wins}-${row.losses}-${row.ties}`,
+        `Points: ${Number(row.points_for).toFixed(2)}`
+    ];
+
+    for (const detail of details) {
+
+        tooltip.appendChild(
+            document.createElement("br")
+        );
+
+        tooltip.appendChild(
+            document.createTextNode(detail)
+        );
+    }
+
+    const rect = chartWrap.getBoundingClientRect();
+
+    tooltip.style.left =
+        `${event.clientX - rect.left + chartWrap.scrollLeft + 12}px`;
+
+    tooltip.style.top =
+        `${event.clientY - rect.top + chartWrap.scrollTop + 12}px`;
+
+    tooltip.style.display = "block";
+}
+
+function hideTooltip() {
+    tooltip.style.display = "none";
+}
+
+// ============================================================
+// BUILD PERMANENT SVG ELEMENTS
+// ============================================================
+
+function buildChart() {
+
+    svg.replaceChildren();
+    graphics.clear();
+
+    drawAxes();
+
+    for (const team of teams) {
+
+        const color = getColor(team.key);
+
+        const line = makeSVG("polyline", {
+            fill: "none",
+            stroke: color,
+            "stroke-width": 3.5,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+            class: "team-line"
+        });
+
+        line.addEventListener("click", () => {
+            highlightTeam(team.key);
+        });
+
+        svg.appendChild(line);
+
+        const dots = [];
+
+        for (const row of getTeamRows(team.key)) {
+
+            const dot = makeSVG("circle", {
+                r: 5,
+                fill: color,
+                class: "team-dot"
+            });
+
+            dot.addEventListener("mouseenter", event => {
+                showTooltip(event, row);
+            });
+
+            dot.addEventListener("mousemove", event => {
+                showTooltip(event, row);
+            });
+
+            dot.addEventListener("mouseleave", hideTooltip);
+
+            dot.addEventListener("click", () => {
+                highlightTeam(team.key);
+            });
+
+            svg.appendChild(dot);
+            dots.push(dot);
+        }
+
+        const label = makeSVG("text", {
+            fill: color,
+            class: "team-label"
+        });
+
+        label.textContent = team.name;
+
+        label.addEventListener("click", () => {
+            highlightTeam(team.key);
+        });
+
+        svg.appendChild(label);
+
+        graphics.set(team.key, {
+            line,
+            dots,
+            label
+        });
+    }
+
+    updateChart();
+}
+
+// ============================================================
+// UPDATE ANIMATION POSITIONS
+// ============================================================
+
+function updateChart() {
+
+    hideTooltip();
+
+    const completedWeek = Math.floor(currentPosition);
+    const fraction = currentPosition - completedWeek;
+
+    for (const team of teams) {
+
+        const rows = getTeamRows(team.key);
+        const graphic = graphics.get(team.key);
+
+        const highlighted =
+            selectedTeam === "all" ||
+            selectedTeam === team.key;
+
+        const opacity = highlighted ? 1 : 0.12;
+
+        const points = [];
+
+        for (let week = 1; week <= completedWeek; week++) {
+
+            const row = rows[week - 1];
+
+            points.push(
+                `${xPosition(week)},${yPosition(row.rank)}`
+            );
+        }
+
+        if (fraction > 0 && completedWeek < 14) {
+
+            const animatedRank = getInterpolatedRank(
+                team.key,
+                currentPosition
+            );
+
+            points.push(
+                `${xPosition(currentPosition)},${yPosition(animatedRank)}`
+            );
+        }
+
+        graphic.line.setAttribute(
+            "points",
+            points.join(" ")
+        );
+
+        graphic.line.setAttribute(
+            "opacity",
+            opacity
+        );
+
+        graphic.line.setAttribute(
+            "stroke-width",
+            selectedTeam === team.key ? 6 : 3.5
+        );
+
+        graphic.dots.forEach((dot, index) => {
+
+            const week = index + 1;
+            const row = rows[index];
+
+            dot.setAttribute(
+                "cx",
+                xPosition(week)
+            );
+
+            dot.setAttribute(
+                "cy",
+                yPosition(row.rank)
+            );
+
+            dot.setAttribute(
+                "opacity",
+                opacity
+            );
+
+            dot.setAttribute(
+                "visibility",
+                week <= completedWeek
+                    ? "visible"
+                    : "hidden"
+            );
+
+            dot.setAttribute(
+                "r",
+                selectedTeam === team.key ? 7 : 5
+            );
+        });
+
+        const animatedRank = getInterpolatedRank(
+            team.key,
+            currentPosition
+        );
+
+        graphic.label.setAttribute(
+            "x",
+            xPosition(currentPosition) + 14
+        );
+
+        graphic.label.setAttribute(
+            "y",
+            yPosition(animatedRank) + 4
+        );
+
+        graphic.label.setAttribute(
+            "opacity",
+            opacity
+        );
+    }
+
+    const displayedWeek = clamp(
+        Math.round(currentPosition),
+        1,
+        14
+    );
+
+    weekLabel.textContent =
+        `Week ${displayedWeek}`;
+
+    slider.value = displayedWeek;
+}
+
+// ============================================================
+// ANIMATION ENGINE
+// ============================================================
+
+function animate(timestamp) {
+
+    if (!playing) return;
+
+    if (previousTimestamp === null) {
+        previousTimestamp = timestamp;
+    }
+
+    const elapsed = Math.min(
+        timestamp - previousTimestamp,
+        100
+    );
+
+    previousTimestamp = timestamp;
+
+    currentPosition += elapsed / millisecondsPerWeek;
+
+    if (currentPosition >= 14) {
+
+        currentPosition = 14;
+
+        updateChart();
+        stopAnimation();
+
+        return;
+    }
+
+    updateChart();
+
+    animationFrame = requestAnimationFrame(animate);
+}
+
+function playAnimation() {
+
+    if (playing) {
+
+        stopAnimation();
+        return;
+    }
+
+    if (currentPosition >= 14) {
+        currentPosition = 1;
+    }
+
+    playing = true;
+    previousTimestamp = null;
+
+    playButton.textContent = "⏸ Pause";
+
+    animationFrame = requestAnimationFrame(animate);
+}
+
+function stopAnimation() {
+
+    playing = false;
+    previousTimestamp = null;
+
+    if (animationFrame !== null) {
+
+        cancelAnimationFrame(animationFrame);
+
+        animationFrame = null;
+    }
+
+    playButton.textContent = "▶ Play Season";
+}
+
+function resetChart() {
+
+    stopAnimation();
+
+    currentPosition = 14;
+    selectedTeam = "all";
+
+    select.value = "all";
+
+    updateChart();
+    buildLegend();
+}
+
+// ============================================================
+// TEAM SELECTION
+// ============================================================
+
+function highlightTeam(teamKey) {
+
+    selectedTeam =
+        selectedTeam === teamKey
+            ? "all"
+            : teamKey;
+
+    select.value = selectedTeam;
+
+    updateChart();
+    buildLegend();
+}
+
+function buildLegend() {
+
+    legend.replaceChildren();
+
+    for (const team of teams) {
+
+        const item = document.createElement("button");
+
+        item.type = "button";
+        item.className = "legend-item";
+
+        if (selectedTeam === team.key) {
+            item.classList.add("active");
+        }
+
+        const dot = document.createElement("span");
+
+        dot.className = "color-dot";
+        dot.style.background = getColor(team.key);
+
+        const name = document.createElement("span");
+
+        name.textContent = team.name;
+
+        item.append(dot, name);
+
+        item.addEventListener("click", () => {
+            highlightTeam(team.key);
+        });
+
+        legend.appendChild(item);
+    }
+}
+
+// ============================================================
+// PLAYBACK SPEED CONTROL
+// ============================================================
+
+function addSpeedControl() {
+
+    const wrapper = document.createElement("div");
+
+    const label = document.createElement("label");
+
+    label.textContent = "Playback Speed: ";
+    label.htmlFor = "speedSelect";
+
+    const speedSelect = document.createElement("select");
+
+    speedSelect.id = "speedSelect";
+
+    const speeds = [
+        { label: "Slow", value: 2000 },
+        { label: "Normal", value: 1000 },
+        { label: "Fast", value: 500 }
+    ];
+
+    for (const speed of speeds) {
+
+        const option = document.createElement("option");
+
+        option.value = speed.value;
+        option.textContent = speed.label;
+
+        if (speed.value === 1000) {
+            option.selected = true;
+        }
+
+        speedSelect.appendChild(option);
+    }
+
+    speedSelect.addEventListener("change", () => {
+
+        millisecondsPerWeek =
+            Number(speedSelect.value);
+    });
+
+    wrapper.append(label, speedSelect);
+
+    document.querySelector(".controls")
+        .appendChild(wrapper);
+}
+
+// ============================================================
+// VALIDATE DATA
+// ============================================================
+
+function validateData(data) {
+
+    if (!Array.isArray(data) || data.length !== 168) {
+        throw new Error(
+            "Expected 168 ranking records."
+        );
+    }
+
+    const seen = new Set();
+    const teamsByWeek = new Map();
+
+    for (const row of data) {
+
+        if (
+            !Number.isInteger(row.week) ||
+            row.week < 1 ||
+            row.week > 14 ||
+            !Number.isInteger(row.rank) ||
+            row.rank < 1 ||
+            row.rank > 12 ||
+            typeof row.team_key !== "string" ||
+            !row.team_key ||
+            typeof row.team_name !== "string" ||
+            !row.team_name ||
+            !Number.isFinite(row.points_for)
+        ) {
+            throw new Error(
+                "Invalid rankings data."
+            );
+        }
+
+        const id = `${row.week}|${row.team_key}`;
+
+        if (seen.has(id)) {
+            throw new Error(
+                `Duplicate record: ${id}`
+            );
+        }
+
+        seen.add(id);
+
+        if (!teamsByWeek.has(row.week)) {
+            teamsByWeek.set(row.week, []);
+        }
+
+        teamsByWeek.get(row.week).push(row);
+    }
+
+    const firstWeekKeys = new Set(
+        teamsByWeek.get(1).map(
+            row => row.team_key
+        )
+    );
+
+    if (firstWeekKeys.size !== 12) {
+        throw new Error(
+            "Expected 12 unique teams."
+        );
+    }
+
+    for (let week = 1; week <= 14; week++) {
+
+        const rows = teamsByWeek.get(week) || [];
+
+        if (
+            rows.length !== 12 ||
+            new Set(
+                rows.map(row => row.rank)
+            ).size !== 12 ||
+            new Set(
+                rows.map(row => row.team_key)
+            ).size !== 12 ||
+            rows.some(
+                row => !firstWeekKeys.has(row.team_key)
+            )
+        ) {
+            throw new Error(
+                `Week ${week} has incomplete standings.`
+            );
+        }
+    }
+}
+
+// ============================================================
+// LOAD REAL YAHOO RANKINGS
+// ============================================================
+
+async function loadData() {
+
+    try {
+
+        const response = await fetch(DATA_URL);
+
+        if (!response.ok) {
+            throw new Error(
+                `HTTP ${response.status}`
+            );
+        }
+
+        const data = await response.json();
+
+        validateData(data);
+
+        rankings = data;
+
+        const finalWeek = rankings
+            .filter(row => row.week === 14)
+            .sort((a, b) => a.rank - b.rank);
+
+        teams = finalWeek.map(row => ({
+            key: row.team_key,
+            name: row.team_name
+        }));
+
+        for (const team of teams) {
+
+            teamHistory.set(
+                team.key,
+                rankings
+                    .filter(
+                        row => row.team_key === team.key
+                    )
+                    .sort(
+                        (a, b) => a.week - b.week
+                    )
+            );
+        }
+
+        select.replaceChildren();
+
+        const allOption =
+            document.createElement("option");
+
+        allOption.value = "all";
+        allOption.textContent = "All Teams";
+
+        select.appendChild(allOption);
+
+        for (const team of teams) {
+
+            const option =
+                document.createElement("option");
+
+            option.value = team.key;
+            option.textContent = team.name;
+
+            select.appendChild(option);
+        }
+
+        buildChart();
+        buildLegend();
+        addSpeedControl();
+
+        statusBox.textContent =
+            "2026 Season | 12 Teams | 14 Weeks | Smooth Animation";
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusBox.textContent =
+            "Unable to load rankings: " +
+            error.message;
+    }
+}
+
+// ============================================================
+// CONTROLS
+// ============================================================
+
+select.addEventListener("change", () => {
+
+    selectedTeam = select.value;
+
+    updateChart();
+    buildLegend();
+});
+
+slider.addEventListener("input", () => {
+
+    stopAnimation();
+
+    currentPosition = clamp(
+        Number(slider.value) || 1,
+        1,
+        14
+    );
+
+    updateChart();
+});
+
+playButton.addEventListener(
+    "click",
+    playAnimation
+);
+
+resetButton.addEventListener(
+    "click",
+    resetChart
+);
+
+// ============================================================
+// START
+// ============================================================
+
+loadData();
+
+</script>
+
+<script src="js/mobile-nav.js"></script>
+</body>
+</html>

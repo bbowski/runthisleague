@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -481,6 +481,7 @@ nav {
 
 <link rel="stylesheet" href="css/shared.css">
 
+<link rel="stylesheet" href="css/mobile-nav.css">
 </head>
 
 <body>
@@ -508,17 +509,21 @@ nav {
     </div>
 </header>
 
-<nav aria-label="Main navigation">
-    <div class="nav-inner">
-        <a href="index.html">Dashboard</a>
-        <a href="index.html#leaderboard">Leaderboards</a>
-        <a href="teams.html">Teams</a>
-        <a href="weekly.html">Weekly Analysis</a>
-        <a href="weekly-hindsight.html"
-           class="active"
-           aria-current="page">
-            Weekly Hindsight
-        </a>
+<nav class="rtl-nav" aria-label="Main navigation">
+    <div class="rtl-nav-inner">
+        <button class="rtl-menu-toggle"
+                type="button"
+                aria-controls="rtl-nav-links"
+                aria-expanded="false">
+            &#9776; Menu
+        </button>
+        <div class="rtl-nav-links" id="rtl-nav-links">
+            <a href="index.html">Home</a>
+            <a href="teams.html">Team Analytics</a>
+            <a href="weekly.html">Weekly Analysis</a>
+            <a href="weekly-hindsight.html" class="active" aria-current="page">Weekly Hindsight</a>
+            <a href="draft-results.html">Draft Results</a>
+        </div>
     </div>
 </nav>
 
@@ -1298,5 +1303,6 @@ loadData();
 
 </script>
 
+<script src="js/mobile-nav.js"></script>
 </body>
 </html>

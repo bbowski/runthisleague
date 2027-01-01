@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico">
+<title>2026 Playoffs | Run This League</title>
+
+<style>
+:root {
+    --red: #BA0C2F;
+    --black: #000000;
+    --silver: #A7A8AA;
+    --bg: #F4F5F7;
+    --card: #FFFFFF;
+    --text: #171717;
+    --muted: #666666;
+    --border: #DDDDDD;
+}
+
+body.dark {
+    --bg: #111111;
+    --card: #1E1E1E;
+    --text: #F5F5F5;
+    --muted: #BBBBBB;
+    --border: #383838;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.2s, color 0.2s;
+}
+
+header {
+    background: var(--black);
+    color: white;
+    padding: 22px 30px;
+    border-bottom: 5px solid var(--red);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-icon {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--silver);
+    margin-top: 5px;
+}
+
+.theme-toggle {
+    background: #292929;
+    color: white;
+    border: 1px solid #555;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    gap: 30px;
+    padding: 15px 30px;
+    overflow-x: auto;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+nav a.active {
+    color: var(--red);
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px 30px;
+}
+
+.page-title {
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--red);
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.summary-label {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+}
+
+.summary-value {
+    font-size: 30px;
+    font-weight: 900;
+    margin-top: 10px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 26px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-group label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+select {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    border-radius: 7px;
+    font-size: 14px;
+    min-width: 190px;
+}
+
+.section-title {
+    font-size: 23px;
+    font-weight: 900;
+    margin: 32px 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--red);
+}
+
+.bracket-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.matchup-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.matchup-header {
+    background: var(--black);
+    color: white;
+    padding: 13px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.matchup-body {
+    padding: 18px;
+}
+
+.team-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.team-row:last-of-type {
+    border-bottom: none;
+}
+
+.team-name {
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.team-score {
+    font-size: 19px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.team-row.winner {
+    background: rgba(186, 12, 47, 0.10);
+    border-left: 4px solid var(--red);
+}
+
+.team-row.winner .team-name,
+.team-row.winner .team-score {
+    color: var(--red);
+}
+
+.matchup-footer {
+    border-top: 1px solid var(--border);
+    padding: 12px 18px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.empty-message {
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+}
+
+.status {
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 850px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bracket-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    header {
+        padding: 18px 15px;
+    }
+
+    .header-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+    }
+
+    .theme-toggle {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .nav-content {
+        padding: 15px;
+        gap: 20px;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    .page-title {
+        font-size: 27px;
+    }
+}
+</style>
+
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/mobile-nav.css">
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div>
+            <div class="logo-with-icon">
+                <img
+                    src="logo.png"
+                    alt="Run This League Championship Belt"
+                    class="header-icon"
+                >
+                <div class="logo">
+                    RUN THIS <span>LEAGUE</span>
+                </div>
+            </div>
+            <div class="subtitle">
+                FANTASY FOOTBALL ANALYTICS
+            </div>
+        </div>
+
+        <button
+            class="theme-toggle"
+            type="button"
+            onclick="toggleTheme()"
+        >
+            Theme
+        </button>
+    </div>
+</header>
+
+<nav class="rtl-nav" aria-label="Main navigation">
+    <div class="rtl-nav-inner">
+        <button class="rtl-menu-toggle"
+                type="button"
+                aria-controls="rtl-nav-links"
+                aria-expanded="false">
+            &#9776; Menu
+        </button>
+        <div class="rtl-nav-links" id="rtl-nav-links">
+            <a href="index.html">Home</a>
+            <a href="teams.html">Team Analytics</a>
+            <a href="weekly.html">Weekly Analysis</a>
+            <a href="weekly-hindsight.html">Weekly Hindsight</a>
+            <a href="draft-results.html">Draft Results</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+    <h1 class="page-title">2026 Playoffs</h1>
+
+    <p class="page-subtitle">
+        The road to the Run This League championship.
+        Explore championship and consolation matchups,
+        weekly scores, winners, and victory margins.
+        Results currently cover Weeks 15 and 16.
+    </p>
+
+    <section class="summary-grid">
+        <div class="summary-card">
+            <div class="summary-label">Season</div>
+            <div class="summary-value" id="seasonValue">2026</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-label">Latest Week Available</div>
+            <div class="summary-value" id="weekValue">--</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-label">Playoff Matchups Recorded</div>
+            <div class="summary-value" id="matchupValue">--</div>
+        </div>
+    </section>
+
+    <section class="controls">
+        <div class="control-group">
+            <label for="weekSelect">Select Week</label>
+            <select id="weekSelect">
+                <option value="all">All Available Weeks</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="bracketSelect">Select Bracket</label>
+            <select id="bracketSelect">
+                <option value="all">Both Brackets</option>
+                <option value="championship">Championship</option>
+                <option value="consolation">Consolation</option>
+            </select>
+        </div>
+    </section>
+
+    <section id="resultsContainer"></section>
+
+    <div class="status" id="status" role="status" aria-live="polite">
+        Loading playoff results...
+    </div>
+
+</main>
+
+<footer>
+    RUN THIS LEAGUE | 2026 FANTASY ANALYTICS
+</footer>
+
+<script>
+"use strict";
+
+const DATA_FILE = "data/playoff_results_2026.json";
+
+let playoffData = null;
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "rtl-theme",
+        document.body.classList.contains("dark")
+            ? "dark"
+            : "light"
+    );
+}
+
+if (localStorage.getItem("rtl-theme") === "dark") {
+    document.body.classList.add("dark");
+}
+
+const weekSelect = document.getElementById("weekSelect");
+const bracketSelect = document.getElementById("bracketSelect");
+const resultsContainer = document.getElementById("resultsContainer");
+const statusBox = document.getElementById("status");
+
+function formatScore(value) {
+    return Number(value).toFixed(2);
+}
+
+function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    if (text !== undefined) {
+        element.textContent = String(text);
+    }
+
+    return element;
+}
+
+function createTeamRow(name, score, isWinner) {
+    const row = createElement(
+        "div",
+        isWinner ? "team-row winner" : "team-row"
+    );
+
+    const nameElement = createElement(
+        "span",
+        "team-name",
+        name
+    );
+
+    const scoreElement = createElement(
+        "span",
+        "team-score",
+        formatScore(score)
+    );
+
+    row.appendChild(nameElement);
+    row.appendChild(scoreElement);
+
+    return row;
+}
+
+function createMatchupCard(matchup) {
+    const card = createElement("article", "matchup-card");
+
+    const header = createElement("div", "matchup-header");
+
+    header.appendChild(
+        createElement(
+            "span",
+            "",
+            "Week " + matchup.week
+        )
+    );
+
+    header.appendChild(
+        createElement(
+            "span",
+            "",
+            "Matchup " + matchup.matchup_number
+        )
+    );
+
+    const body = createElement("div", "matchup-body");
+
+    body.appendChild(
+        createTeamRow(
+            matchup.team1_name,
+            matchup.team1_points,
+            matchup.winner_team_key === matchup.team1_key
+        )
+    );
+
+    body.appendChild(
+        createTeamRow(
+            matchup.team2_name,
+            matchup.team2_points,
+            matchup.winner_team_key === matchup.team2_key
+        )
+    );
+
+    const footer = createElement(
+        "div",
+        "matchup-footer",
+        "Winner: " + matchup.winner_team_name +
+        " | Margin: " +
+        formatScore(matchup.margin_of_victory) +
+        " points"
+    );
+
+    card.appendChild(header);
+    card.appendChild(body);
+    card.appendChild(footer);
+
+    return card;
+}
+
+function renderBracket(title, matchups) {
+    if (matchups.length === 0) {
+        return;
+    }
+
+    const section = createElement("section");
+
+    const heading = createElement(
+        "h2",
+        "section-title",
+        title
+    );
+
+    const grid = createElement("div", "bracket-grid");
+
+    matchups.forEach(matchup => {
+        grid.appendChild(createMatchupCard(matchup));
+    });
+
+    section.appendChild(heading);
+    section.appendChild(grid);
+
+    resultsContainer.appendChild(section);
+}
+
+function renderResults() {
+    if (!playoffData) {
+        return;
+    }
+
+    const selectedWeek = weekSelect.value;
+    const selectedBracket = bracketSelect.value;
+
+    const filtered = playoffData.matchups.filter(matchup => {
+        const weekMatches =
+            selectedWeek === "all" ||
+            matchup.week === Number(selectedWeek);
+
+        const bracketMatches =
+            selectedBracket === "all" ||
+            matchup.bracket_type === selectedBracket;
+
+        return weekMatches && bracketMatches;
+    });
+
+    resultsContainer.replaceChildren();
+
+    if (filtered.length === 0) {
+        resultsContainer.appendChild(
+            createElement(
+                "div",
+                "empty-message",
+                "No matchups found for these filters."
+            )
+        );
+
+        statusBox.textContent = "No matching results.";
+        return;
+    }
+
+    const weeks = [
+        ...new Set(filtered.map(matchup => matchup.week))
+    ].sort((a, b) => a - b);
+
+    weeks.forEach(week => {
+        const weekly = filtered.filter(
+            matchup => matchup.week === week
+        );
+
+        const championship = weekly.filter(
+            matchup => matchup.bracket_type === "championship"
+        );
+
+        const consolation = weekly.filter(
+            matchup => matchup.bracket_type === "consolation"
+        );
+
+        renderBracket(
+            "Week " + week + " | Championship Bracket",
+            championship
+        );
+
+        renderBracket(
+            "Week " + week + " | Consolation Bracket",
+            consolation
+        );
+    });
+
+    statusBox.textContent =
+        "Displaying " + filtered.length +
+        " of " + playoffData.matchups.length +
+        " recorded playoff matchups.";
+}
+
+function validateData(data) {
+    if (!data || !Array.isArray(data.matchups)) {
+        throw new Error("Invalid playoff JSON structure.");
+    }
+
+    if (data.season !== 2026) {
+        throw new Error("Unexpected season.");
+    }
+
+    if (data.matchups.length !== data.matchup_count) {
+        throw new Error("Matchup count mismatch.");
+    }
+
+    if (data.matchups.length === 0) {
+        throw new Error("No playoff matchups available.");
+    }
+
+    for (const matchup of data.matchups) {
+        if (
+            !Number.isInteger(matchup.week) ||
+            !Number.isInteger(matchup.matchup_number) ||
+            !["championship", "consolation"].includes(
+                matchup.bracket_type
+            ) ||
+            !Number.isFinite(matchup.team1_points) ||
+            !Number.isFinite(matchup.team2_points) ||
+            !matchup.team1_name ||
+            !matchup.team2_name ||
+            !matchup.winner_team_name ||
+            ![
+                matchup.team1_key,
+                matchup.team2_key
+            ].includes(matchup.winner_team_key)
+        ) {
+            throw new Error("Invalid matchup record.");
+        }
+    }
+}
+
+async function loadPlayoffs() {
+    try {
+        const response = await fetch(DATA_FILE, {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "Unable to load playoff JSON: HTTP " +
+                response.status
+            );
+        }
+
+        const data = await response.json();
+
+        validateData(data);
+
+        playoffData = data;
+
+        const weeks = [
+            ...new Set(
+                data.matchups.map(matchup => matchup.week)
+            )
+        ].sort((a, b) => a - b);
+
+        weeks.forEach(week => {
+            const option = document.createElement("option");
+            option.value = String(week);
+            option.textContent = "Week " + week;
+            weekSelect.appendChild(option);
+        });
+
+        document.getElementById("seasonValue").textContent =
+            data.season;
+
+        document.getElementById("weekValue").textContent =
+            Math.max(...weeks);
+
+        document.getElementById("matchupValue").textContent =
+            data.matchups.length;
+
+        renderResults();
+
+    } catch (error) {
+        console.error(error);
+
+        resultsContainer.replaceChildren();
+
+        resultsContainer.appendChild(
+            createElement(
+                "div",
+                "empty-message",
+                "Unable to display playoff results. " +
+                "Please verify the JSON export and local server."
+            )
+        );
+
+        statusBox.textContent = "Playoff data loading failed.";
+    }
+}
+
+weekSelect.addEventListener("change", renderResults);
+bracketSelect.addEventListener("change", renderResults);
+
+loadPlayoffs();
+</script>
+
+<script src="js/mobile-nav.js"></script>
+</body>
+</html>

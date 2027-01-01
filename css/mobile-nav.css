@@ -1,0 +1,89 @@
+﻿/* RUN THIS LEAGUE - SHARED RESPONSIVE NAVIGATION */
+
+nav.rtl-nav {
+    background: var(--card, #ffffff);
+    border-bottom: 1px solid var(--border, #dddddd);
+}
+
+nav.rtl-nav .rtl-nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+nav.rtl-nav .rtl-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav.rtl-nav .rtl-nav-links a {
+    display: block;
+    padding: 17px 0;
+    color: var(--text, #171717);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+}
+
+nav.rtl-nav .rtl-nav-links a:hover,
+nav.rtl-nav .rtl-nav-links a.active {
+    color: var(--red, #ba0c2f);
+    border-bottom-color: var(--red, #ba0c2f);
+}
+
+nav.rtl-nav .rtl-menu-toggle {
+    display: none;
+}
+
+nav.rtl-nav a:focus-visible,
+nav.rtl-nav button:focus-visible {
+    outline: 3px solid var(--red, #ba0c2f);
+    outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+
+    nav.rtl-nav .rtl-nav-inner {
+        padding: 10px 15px;
+    }
+
+    nav.rtl-nav .rtl-menu-toggle {
+        display: block;
+        width: 100%;
+        padding: 12px 15px;
+        background: var(--card, #ffffff);
+        color: var(--text, #171717);
+        border: 1px solid var(--border, #dddddd);
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    nav.rtl-nav .rtl-nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-top: 10px;
+    }
+
+    nav.rtl-nav .rtl-nav-links.open {
+        display: flex;
+    }
+
+    nav.rtl-nav .rtl-nav-links a {
+        padding: 14px 15px;
+        white-space: normal;
+        border-bottom: 1px solid var(--border, #dddddd);
+    }
+
+    nav.rtl-nav .rtl-nav-links a.active {
+        color: var(--red, #ba0c2f);
+        border-left: 4px solid var(--red, #ba0c2f);
+    }
+}

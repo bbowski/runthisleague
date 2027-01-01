@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -174,7 +174,7 @@ select {
     display: flex;
     align-items: flex-end;
     gap: 3px;
-    height: 210px;
+    height: 185px;
     width: 100%;
 }
 
@@ -182,6 +182,21 @@ select {
     flex: 1;
     background: var(--red);
     border-radius: 4px 4px 0 0;
+}
+
+.bar-value {
+    position: absolute;
+    bottom: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.bar-pair .bar {
+    position: relative;
 }
 
 .bar.optimal {
@@ -271,6 +286,7 @@ footer {
 
 <link rel="stylesheet" href="css/shared.css">
 
+<link rel="stylesheet" href="css/mobile-nav.css">
 </head>
 
 <body>
@@ -291,13 +307,21 @@ footer {
 </div>
 </header>
 
-<nav>
-    <div class="nav-content">
-        <a href="index.html">Dashboard</a>
-        <a href="index.html#leaderboard">Leaderboards</a>
-        <a href="teams.html">Teams</a>
-	<a href="weekly.html" class="active">Weekly Analysis</a>
-        <a href="weekly-hindsight.html">Weekly Hindsight</a>
+<nav class="rtl-nav" aria-label="Main navigation">
+    <div class="rtl-nav-inner">
+        <button class="rtl-menu-toggle"
+                type="button"
+                aria-controls="rtl-nav-links"
+                aria-expanded="false">
+            &#9776; Menu
+        </button>
+        <div class="rtl-nav-links" id="rtl-nav-links">
+            <a href="index.html">Home</a>
+            <a href="teams.html">Team Analytics</a>
+            <a href="weekly.html" class="active" aria-current="page">Weekly Analysis</a>
+            <a href="weekly-hindsight.html">Weekly Hindsight</a>
+            <a href="draft-results.html">Draft Results</a>
+        </div>
     </div>
 </nav>
 
@@ -306,7 +330,7 @@ footer {
 <h1 class="page-title">Weekly Performance Analytics</h1>
 
 <p class="page-description">
-    2026 Regular Season | Weeks 1â€“14
+    2026 Regular Season | Weeks 1 - 14
 </p>
 
 <div class="selector-section">
@@ -314,19 +338,6 @@ footer {
     <br><br>
     <select id="teamSelect"></select>
 </div>
-
-<section class="section">
-
-    <div class="section-title">Actual vs. Optimal Points</div>
-
-    <div class="legend">
-        <span>Actual Points</span>
-        <span class="optimal">Optimal Points</span>
-    </div>
-
-    <div class="chart" id="pointsChart"></div>
-
-</section>
 
 <section class="section">
 
@@ -438,7 +449,6 @@ function displayTeam(teamName) {
         .filter(r => r.team_name === teamName)
         .sort((a, b) => a.week - b.week);
 
-    renderPointsChart(records);
     renderEfficiencyChart(records);
     renderPointsLeftChart(records);
     renderTable(records);
@@ -491,9 +501,12 @@ function renderEfficiencyChart(records) {
         group.innerHTML = `
             <div class="bar-pair">
                 <div class="bar"
-                    title="${r.lineup_efficiency}%"
-                    style="height:${r.lineup_efficiency}%">
-                </div>
+title="${r.lineup_efficiency}%"
+style="height:${r.lineup_efficiency}%">
+    <span class="bar-value">
+        ${Number(r.lineup_efficiency).toFixed(2)}%
+    </span>
+</div>
             </div>
 
             <div class="week-label">W${r.week}</div>
@@ -520,9 +533,12 @@ function renderPointsLeftChart(records) {
         group.innerHTML = `
             <div class="bar-pair">
                 <div class="bar"
-                    title="${r.points_left_behind}"
-                    style="height:${r.points_left_behind / maxPoints * 100}%">
-                </div>
+title="${r.points_left_behind}"
+style="height:${maxPoints > 0 ? r.points_left_behind / maxPoints * 100 : 0}%">
+    <span class="bar-value">
+        ${Number(r.points_left_behind).toFixed(2)}
+    </span>
+</div>
             </div>
 
             <div class="week-label">W${r.week}</div>
@@ -564,5 +580,6 @@ loadData();
 
 </script>
 
+<script src="js/mobile-nav.js"></script>
 </body>
 </html>
