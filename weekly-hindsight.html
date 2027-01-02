@@ -477,6 +477,31 @@ nav {
     line-height: normal;
 }
 
+/* RTL MOBILE TABLE FIX */
+@media (max-width: 700px) {
+
+    .changes-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .changes-grid > div {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .changes-grid .table-wrapper {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .changes-grid table {
+        min-width: 450px;
+    }
+}
 </style>
 
 <link rel="stylesheet" href="css/shared.css">
